@@ -17,7 +17,7 @@ jobs:
     description: Report, then prune branches and dead worktrees
     steps:
       - name: check
-        description: Read-only hygiene report (git, worktrees, temp, beads)
+        description: Read-only hygiene report (git, worktrees, temp)
         task:
           type: behavior
           behavior: ic-housekeeping
