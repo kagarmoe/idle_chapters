@@ -39,6 +39,6 @@ def test_words_or_a_near_miss_pick_a_choice(monkeypatch, capsys):
         ("rest a bit lnger", "You rest."),
     ]:
         answers = iter([typed])
-        monkeypatch.setattr("builtins.input", lambda _: next(answers))
+        monkeypatch.setattr("builtins.input", lambda _, a=answers: next(a))
         _run_interaction(interaction, {"player": {}}, lambda p, i: False)
         assert told in capsys.readouterr().out

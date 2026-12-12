@@ -1,3 +1,4 @@
+from typing import ClassVar
 from unittest.mock import MagicMock
 
 import pytest
@@ -40,7 +41,7 @@ def client() -> TestClient:
 
 
 class TestPlayerProjection:
-    _PLAYER_HEADERS = {"Accept-Projection": "player"}
+    _PLAYER_HEADERS: ClassVar[dict[str, str]] = {"Accept-Projection": "player"}
 
     def test_get_player_not_found_returns_rfc9457(self, client):
         resp = client.get("/v1/players/nonexistent", headers=self._PLAYER_HEADERS)

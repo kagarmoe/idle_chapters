@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Annotated
+
 from fastapi import APIRouter, Depends
 from pymongo.database import Database
 
@@ -14,7 +16,7 @@ router = APIRouter(prefix="/v1/players", tags=["players"])
 
 @router.get("/{player_id}/inventory", responses=PLAYER_NOT_FOUND_RESPONSES)
 def get_player_inventory(
-    player_id: str, db: Database = Depends(get_db)
+    player_id: str, db: Annotated[Database, Depends(get_db)]
 ) -> dict[str, int]:
     record = db["players"].find_one({"_id": player_id})
     if record is None:
@@ -24,7 +26,9 @@ def get_player_inventory(
 
 
 @router.get("/{player_id}/journal", responses=PLAYER_NOT_FOUND_RESPONSES)
-def get_player_journal(player_id: str, db: Database = Depends(get_db)) -> list[dict]:
+def get_player_journal(
+    player_id: str, db: Annotated[Database, Depends(get_db)]
+) -> list[dict]:
     record = db["players"].find_one({"_id": player_id})
     if record is None:
         raise_player_not_found(player_id)

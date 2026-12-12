@@ -11,9 +11,11 @@ Requires: MongoDB running on localhost:27017
 from __future__ import annotations
 
 import os
+from typing import ClassVar
 
 import pytest
 from fastapi.testclient import TestClient
+from pymongo.errors import PyMongoError
 
 from idle_chapters.api.models import (
     PlayerResponse,
@@ -41,7 +43,7 @@ def _mongo_available() -> bool:
             return True
         finally:
             c.close()
-    except Exception:
+    except PyMongoError:
         return False
 
 
@@ -86,13 +88,16 @@ def _compare_shape(
         # Check first element shape if both non-empty
         if actual and example:
             _compare_shape(label, actual[0], example[0], errors, f"{path}[0]")
-    elif type(actual).__name__ != type(example).__name__:
+    elif (
+        type(actual).__name__ != type(example).__name__
+        and actual is not None
+        and example is not None
+    ):
         # Allow None vs any type (None is valid for optional fields)
-        if actual is not None and example is not None:
-            errors.append(
-                f"{label}{path}: type mismatch: response is {type(actual).__name__}, "
-                f"example is {type(example).__name__}"
-            )
+        errors.append(
+            f"{label}{path}: type mismatch: response is {type(actual).__name__}, "
+            f"example is {type(example).__name__}"
+        )
 
 
 @pytest.fixture(scope="module")
@@ -207,7 +212,7 @@ class TestSuccessExamples:
 class TestErrorExamplesPlayerProjection:
     """Verify error response fields match hand-written examples (player projection)."""
 
-    _PLAYER_HEADERS = {"Accept-Projection": "player"}
+    _PLAYER_HEADERS: ClassVar[dict[str, str]] = {"Accept-Projection": "player"}
 
     def test_session_not_found(self, client):
         resp = client.get("/v1/sessions/nonexistent", headers=self._PLAYER_HEADERS)

@@ -163,14 +163,6 @@ def _prepare_for_town(state, add_collectible):
     save_player(state["player"])
 
 
-def _load_tea():
-    for item_id in ("black_tea", "chamomile_flowers"):
-        if item_id not in state["inventory"]:
-            if add_collectible(player, item_id):
-                state["inventory"].add(item_id)
-    return state["inventory"]
-
-
 def _load_tea_recipes():
     data = json.loads(TEA_FILE.read_text(encoding="utf-8"))
     return data.get("tea_recipes", [])
@@ -276,10 +268,9 @@ def _run_interaction(interaction, state, add_collectible):
                 else:
                     print_block(chosen["result"])
                 item = chosen.get("add_collectible")
-                if item:
-                    if add_collectible(state["player"], item):
-                        state.setdefault("inventory", set()).add(item)
-                        state.setdefault("added_items", set()).add(item)
+                if item and add_collectible(state["player"], item):
+                    state.setdefault("inventory", set()).add(item)
+                    state.setdefault("added_items", set()).add(item)
                 if choice_id == "pick_up_journal":
                     _ensure_journal_available(state)
                 if chosen.get("end_scene"):
@@ -293,9 +284,10 @@ def _run_interaction(interaction, state, add_collectible):
 def _load_tea(state, add_collectible):
     """Ensure basic tea ingredients are in the player's inventory."""
     for item_id in ("black_tea", "chamomile_flowers"):
-        if item_id not in state["inventory"]:
-            if add_collectible(state["player"], item_id):
-                state["inventory"].add(item_id)
+        if item_id not in state["inventory"] and add_collectible(
+            state["player"], item_id
+        ):
+            state["inventory"].add(item_id)
 
 
 def run_cottage(player, add_collectible):

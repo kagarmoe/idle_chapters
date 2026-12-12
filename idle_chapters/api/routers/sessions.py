@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import NoReturn
+from typing import Annotated, NoReturn
 
 from fastapi import APIRouter, Depends
 
@@ -95,8 +95,8 @@ session = resp.json()
 """,
 )
 def create_session(
+    service: Annotated[SessionService, Depends(get_session_service)],
     request: SessionCreateRequest = None,
-    service: SessionService = Depends(get_session_service),
 ) -> SessionCreateResponse:
     place_id = request.place_id if request else "cottage_home"
     session_id, result = service.create_session(place_id=place_id)
@@ -122,7 +122,7 @@ curl http://localhost:8000/v1/sessions/a1b2c3d4e5f67890abcdef1234567890
 )
 def get_session(
     session_id: str,
-    service: SessionService = Depends(get_session_service),
+    service: Annotated[SessionService, Depends(get_session_service)],
 ) -> SessionGetResponse:
     result = service.resume(session_id)
     state = result.new_state
@@ -154,7 +154,7 @@ curl -X POST http://localhost:8000/v1/sessions/a1b2c3d4e5f67890abcdef1234567890/
 )
 def enter_place(
     session_id: str,
-    service: SessionService = Depends(get_session_service),
+    service: Annotated[SessionService, Depends(get_session_service)],
 ) -> StepResponse:
     result = service.enter(session_id)
     return _step_response(result)
@@ -182,7 +182,7 @@ curl -H "Accept-Projection: player" http://localhost:8000/v1/sessions/a1b2c3d4e5
 def submit_action(
     session_id: str,
     request: ActionRequest,
-    service: SessionService = Depends(get_session_service),
+    service: Annotated[SessionService, Depends(get_session_service)],
 ) -> StepResponse:
     result = service.perform_action(session_id, request.action_id)
     return _step_response(result)
@@ -220,7 +220,7 @@ resp = httpx.post(
 def submit_intent(
     session_id: str,
     request: IntentRequest,
-    service: SessionService = Depends(get_session_service),
+    service: Annotated[SessionService, Depends(get_session_service)],
 ) -> StepResponse:
     result = service.submit_intent(session_id, request.input)
     return _step_response(result)
@@ -232,7 +232,7 @@ def submit_intent(
 )
 def list_journal_pages(
     session_id: str,
-    service: SessionService = Depends(get_session_service),
+    service: Annotated[SessionService, Depends(get_session_service)],
 ) -> list[dict]:
     state = service.get_session(session_id)
     if state is None:
@@ -247,7 +247,7 @@ def list_journal_pages(
 def get_journal_page(
     session_id: str,
     page_id: str,
-    service: SessionService = Depends(get_session_service),
+    service: Annotated[SessionService, Depends(get_session_service)],
 ) -> dict:
     state = service.get_session(session_id)
     if state is None:

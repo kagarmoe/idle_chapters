@@ -5,23 +5,23 @@ from idle_chapters.domain.state import PlayerState
 
 
 def _make_state(**overrides) -> PlayerState:
-    defaults = dict(
-        session_id="s1",
-        current_place_id="cottage_home",
-        inventory={},
-        flags=set(),
-        time_tick=0,
-    )
+    defaults = {
+        "session_id": "s1",
+        "current_place_id": "cottage_home",
+        "inventory": {},
+        "flags": set(),
+        "time_tick": 0,
+    }
     defaults.update(overrides)
     return PlayerState(**defaults)
 
 
 def _make_repo(**overrides) -> SimpleNamespace:
-    defaults = dict(
-        places_by_id={
+    defaults = {
+        "places_by_id": {
             "cottage_home": {"place_id": "cottage_home", "zone_id": "cottage"}
         },
-    )
+    }
     defaults.update(overrides)
     return SimpleNamespace(**defaults)
 
