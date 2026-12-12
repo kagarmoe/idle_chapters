@@ -1,0 +1,10 @@
+type: "@smith/docker-compose"
+typeVersion: 2026.02.27.1
+id: 4814bf5a-2de0-405d-a27b-d9b6fcb6f70c
+name: mongo-compose
+version: 1
+tags: {}
+globalArguments:
+  composeFile: docker-compose.yml
+  profiles: []
+methods: {}

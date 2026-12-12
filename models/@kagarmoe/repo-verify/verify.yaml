@@ -27,7 +27,7 @@ globalArguments:
         "-q",
       ]
       env:
-        MONGO_URL: "memory://"
+        MONGO_URL: "mongodb://localhost:27017"
     web-check:
       argv: ["npm", "run", "check"]
       cwd: "apps/web"
