@@ -8,6 +8,17 @@ jobs:
   - name: checks
     description: Asset validation, Python tests, web type-check and build, web e2e, and determinism lint
     steps:
+      - name: ensure-mongo
+        task:
+          type: model_method
+          modelIdOrName: mongo-compose
+          methodName: ensure
+          inputs:
+            services:
+              - mongo
+        dependsOn: []
+        weight: 0
+        allowFailure: false
       - name: gates
         task:
           type: model_method
@@ -21,7 +32,10 @@ jobs:
               - web-build
               - e2e-web
               - swamp-fmt
-        dependsOn: []
+        dependsOn:
+          - step: ensure-mongo
+            condition:
+              type: succeeded
         weight: 0
         allowFailure: false
       - name: gates-ok

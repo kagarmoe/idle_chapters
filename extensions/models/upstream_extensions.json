@@ -229,5 +229,31 @@
     "filesChecksum": "fc8674d6c4d97cd50b4d63ada63b111e60034c7873bf661f6d268a454e980f13",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
+  },
+  "@dataverket/docker-compose": {
+    "version": "2026.11.12.1",
+    "pulledAt": "2026-12-12T04:47:53.465Z",
+    "files": [
+      ".swamp/pulled-extensions/@dataverket/docker-compose/files/LICENSE.md",
+      ".swamp/pulled-extensions/@dataverket/docker-compose/files/README.md",
+      ".swamp/pulled-extensions/@dataverket/docker-compose/manifest.yaml",
+      ".swamp/pulled-extensions/@dataverket/docker-compose/models/compose.ts"
+    ],
+    "checksum": "4acd067fc2bff2959998b7cc147d1483c90e87ce05522a63f74588ee405324be",
+    "filesChecksum": "5dcf01ded74caf707225bb3b0af4a69a4148bae91fda73014686a0c6d74bcd4a",
+    "serverUrl": "https://swamp-club.com",
+    "publishedChannel": "stable"
+  },
+  "@smith/docker-compose": {
+    "version": "2026.02.27.1",
+    "pulledAt": "2026-12-12T04:47:54.028Z",
+    "files": [
+      ".swamp/pulled-extensions/@smith/docker-compose/manifest.yaml",
+      ".swamp/pulled-extensions/@smith/docker-compose/models/docker_compose.ts"
+    ],
+    "checksum": "1eb1bc95e3ece460917d4cbe19cd97e6708fb1b0db63010fe64909f09339173d",
+    "filesChecksum": "d8d0e9842b1736573b90878c5a24d999a777f23e3a6ac2d158b135881a1607be",
+    "serverUrl": "https://swamp-club.com",
+    "publishedChannel": "stable"
   }
 }
