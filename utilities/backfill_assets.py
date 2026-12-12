@@ -154,7 +154,7 @@ def backfill_all_assets(
     exclude_set = set(exclude or [])
     results: dict[str, list[str]] = {}
     targets = (
-        {Path(key).stem for key in updated_assets.keys()}
+        {Path(key).stem for key in updated_assets}
         if updated_assets is not None
         else {asset_file.stem for asset_file in ASSETS_DIR.glob("*.json")}
     )
@@ -190,7 +190,7 @@ def backfill_assets_from_schemas():
     tone_contract = _load_tone_contract()
     lexicons = _load_lexicon_context()
 
-    for schema, asset_file in SCHEMA_TO_FILE.items():
+    for asset_file in SCHEMA_TO_FILE.values():
         asset_path = ASSETS_DIR / asset_file
         if not asset_path.exists():
             print(f"Asset file not found: {asset_file}")
@@ -199,7 +199,7 @@ def backfill_assets_from_schemas():
         data = _load_json(asset_path)
         updates = []
 
-        for key, entries in data.items():
+        for entries in data.values():
             if not isinstance(entries, list):
                 continue
 
@@ -240,7 +240,7 @@ def backfill_single_asset(asset_stem: str):
     lexicons = _load_lexicon_context()
     updates = []
 
-    for key, entries in data.items():
+    for entries in data.values():
         if not isinstance(entries, list):
             continue
 

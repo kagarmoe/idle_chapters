@@ -145,7 +145,7 @@ def test_generated_scene_exists_for_all_places() -> None:
 
     repo = ContentRepo()
 
-    for place_id in repo.places_by_id.keys():
+    for place_id in repo.places_by_id:
         state = PlayerState(
             session_id="session_1",
             current_place_id=place_id,

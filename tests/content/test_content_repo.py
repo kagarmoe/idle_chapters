@@ -42,5 +42,5 @@ def test_content_repo_ids_are_strings() -> None:
     }
 
     for index_name, index in index_map.items():
-        for key in index.keys():
+        for key in index:
             assert isinstance(key, str), f"{index_name} key is not a string: {key}"

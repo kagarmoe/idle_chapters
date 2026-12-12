@@ -61,7 +61,4 @@ def evaluate_conditions(state: PlayerState, when: dict | None, repo) -> bool:
         return False
 
     day_max = when.get("day_max")
-    if day_max is not None and day(state.time_tick) > day_max:
-        return False
-
-    return True
+    return not (day_max is not None and day(state.time_tick) > day_max)

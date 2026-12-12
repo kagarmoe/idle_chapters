@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from typing import Annotated
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends
@@ -42,7 +43,7 @@ curl -X POST http://localhost:8000/v1/players \\
 """,
 )
 def create_player(
-    request: PlayerCreateRequest, db: Database = Depends(get_db)
+    request: PlayerCreateRequest, db: Annotated[Database, Depends(get_db)]
 ) -> PlayerResponse:
     player_id = uuid4().hex
     player_info = {
@@ -61,7 +62,9 @@ def create_player(
 @router.get(
     "/{player_id}", response_model=PlayerResponse, responses=PLAYER_NOT_FOUND_RESPONSES
 )
-def get_player(player_id: str, db: Database = Depends(get_db)) -> PlayerResponse:
+def get_player(
+    player_id: str, db: Annotated[Database, Depends(get_db)]
+) -> PlayerResponse:
     record = db["players"].find_one({"_id": player_id})
     if record is None:
         raise_player_not_found(player_id)
@@ -72,7 +75,9 @@ def get_player(player_id: str, db: Database = Depends(get_db)) -> PlayerResponse
     "/{player_id}", response_model=PlayerResponse, responses=PLAYER_NOT_FOUND_RESPONSES
 )
 def update_player(
-    player_id: str, request: PlayerUpdateRequest, db: Database = Depends(get_db)
+    player_id: str,
+    request: PlayerUpdateRequest,
+    db: Annotated[Database, Depends(get_db)],
 ) -> PlayerResponse:
     record = db["players"].find_one({"_id": player_id})
     if record is None:

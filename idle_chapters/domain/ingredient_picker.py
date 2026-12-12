@@ -159,7 +159,6 @@ def _passes_locality(
     if place_policy == "any_place":
         return True
 
-    origin_scope = item.get("origin_scope", "global")
     origin_ref = item.get("origin_ref")
 
     if place_policy == "same_place":

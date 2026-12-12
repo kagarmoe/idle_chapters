@@ -21,8 +21,8 @@ REPO_ROOT = next(p for p in _here.parents if (p / "CLAUDE.md").exists())
 
 def _make_repo(**overrides) -> SimpleNamespace:
     """Build a minimal mock repo for testing."""
-    defaults = dict(
-        places_by_id={
+    defaults = {
+        "places_by_id": {
             "cottage_home": {
                 "place_id": "cottage_home",
                 "zone_id": "cottage",
@@ -34,10 +34,10 @@ def _make_repo(**overrides) -> SimpleNamespace:
                 },
             },
         },
-        zones_by_id={
+        "zones_by_id": {
             "cottage": {"zone_id": "cottage", "display_name": "Cottage"},
         },
-        journal_templates_by_entry_type={
+        "journal_templates_by_entry_type": {
             "tea": [
                 {
                     "template_id": "tea_reflection_v1",
@@ -52,7 +52,7 @@ def _make_repo(**overrides) -> SimpleNamespace:
                 }
             ],
         },
-        journal_templates_by_id={
+        "journal_templates_by_id": {
             "tea_reflection_v1": {
                 "template_id": "tea_reflection_v1",
                 "entry_type": "tea",
@@ -65,7 +65,7 @@ def _make_repo(**overrides) -> SimpleNamespace:
                 "tags": [],
             },
         },
-        collectibles_by_id={
+        "collectibles_by_id": {
             "chamomile_flowers": {
                 "collectible_id": "chamomile_flowers",
                 "display_name": "Chamomile Flowers",
@@ -85,11 +85,11 @@ def _make_repo(**overrides) -> SimpleNamespace:
                 "usable_in": ["tea", "spell"],
             },
         },
-        ingredient_substitutions_by_token={},
-        lexicon_by_key={},
-        actions_by_id={},
-        scenes_by_place_id={},
-    )
+        "ingredient_substitutions_by_token": {},
+        "lexicon_by_key": {},
+        "actions_by_id": {},
+        "scenes_by_place_id": {},
+    }
     defaults.update(overrides)
     return SimpleNamespace(**defaults)
 

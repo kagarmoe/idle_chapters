@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Annotated
+
 from fastapi import APIRouter, Depends
 
 from idle_chapters.api.deps import get_content_repo
@@ -18,7 +20,9 @@ curl http://localhost:8000/v1/world/manifest
 ```
 """,
 )
-def get_manifest(repo: ContentRepo = Depends(get_content_repo)) -> dict[str, object]:
+def get_manifest(
+    repo: Annotated[ContentRepo, Depends(get_content_repo)],
+) -> dict[str, object]:
     manifest = repo.manifest
     return {
         "schemas": dict(manifest.schemas),
@@ -31,7 +35,9 @@ def get_manifest(repo: ContentRepo = Depends(get_content_repo)) -> dict[str, obj
     "/places",
     description="List all places in the game world with their zone, mood, and player need.",
 )
-def get_places(repo: ContentRepo = Depends(get_content_repo)) -> list[dict]:
+def get_places(
+    repo: Annotated[ContentRepo, Depends(get_content_repo)],
+) -> list[dict]:
     return list(repo.places_by_id.values())
 
 
@@ -39,7 +45,9 @@ def get_places(repo: ContentRepo = Depends(get_content_repo)) -> list[dict]:
     "/scenes",
     description="List all authored scenes with their entry nodes and choice graphs.",
 )
-def get_scenes(repo: ContentRepo = Depends(get_content_repo)) -> list[dict]:
+def get_scenes(
+    repo: Annotated[ContentRepo, Depends(get_content_repo)],
+) -> list[dict]:
     return list(repo.scenes_by_id.values())
 
 
@@ -47,7 +55,9 @@ def get_scenes(repo: ContentRepo = Depends(get_content_repo)) -> list[dict]:
     "/actions",
     description="List all actions with their labels, conditions, effects, and results.",
 )
-def get_actions(repo: ContentRepo = Depends(get_content_repo)) -> list[dict]:
+def get_actions(
+    repo: Annotated[ContentRepo, Depends(get_content_repo)],
+) -> list[dict]:
     return list(repo.actions_by_id.values())
 
 
@@ -55,7 +65,9 @@ def get_actions(repo: ContentRepo = Depends(get_content_repo)) -> list[dict]:
     "/collectibles",
     description="List all collectible items with their types, origins, and symbolic meanings.",
 )
-def get_collectibles(repo: ContentRepo = Depends(get_content_repo)) -> list[dict]:
+def get_collectibles(
+    repo: Annotated[ContentRepo, Depends(get_content_repo)],
+) -> list[dict]:
     return list(repo.collectibles_by_id.values())
 
 
@@ -63,5 +75,7 @@ def get_collectibles(repo: ContentRepo = Depends(get_content_repo)) -> list[dict
     "/npcs",
     description="List all NPCs with their display names, kinds, and home locations.",
 )
-def get_npcs(repo: ContentRepo = Depends(get_content_repo)) -> list[dict]:
+def get_npcs(
+    repo: Annotated[ContentRepo, Depends(get_content_repo)],
+) -> list[dict]:
     return list(repo.npcs_by_id.values())
