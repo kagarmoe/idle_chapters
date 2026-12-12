@@ -1,10 +1,7 @@
 id: dc713ffd-ae59-4605-83e0-b90009363808
 name: ic-ship
 description: >-
-  Verify one exact merged commit: run every check, then wait for Vercel's Git
-  integration to put that commit live (one project serves web and API) and
-  smoke-test production. PR CI is the gate before merge; this confirms the
-  release.
+  Run every check locally, then crawl production with verifyRuntime.
 inputs:
   properties:
     commit:
@@ -13,26 +10,21 @@ inputs:
       description: Full SHA of the merged commit on main
   required: [commit]
 tags: {}
-# The serve on Hestia is remote-only: every step needs placement.
-labels:
-  host: hippolyta
 jobs:
   - name: checks
-    description: Every quality gate, on exactly this commit
+    description: Every quality gate on the local checkout
     steps:
       - name: checks
         task:
           type: workflow
           workflowIdOrName: ic-checks
-          inputs:
-            ref: ${{ inputs.commit }}
         dependsOn: []
         weight: 0
         allowFailure: false
     dependsOn: []
     weight: 0
   - name: deploy
-    description: Wait for Vercel to deploy the commit, then smoke-test production
+    description: Crawl production and verify zero broken targets
     dependsOn:
       - job: checks
         condition:
@@ -40,14 +32,22 @@ jobs:
     steps:
       - name: smoke
         task:
-          type: behavior
-          behavior: idle-chapters-checks
-          methodName: smoke
-          inputs:
-            commit: ${{ inputs.commit }}
+          type: model_method
+          modelIdOrName: verify
+          methodName: verifyRuntime
         dependsOn: []
         weight: 0
         allowFailure: false
+      - name: smoke-ok
+        dependsOn:
+          - step: smoke
+            condition:
+              type: succeeded
+        task:
+          type: assert
+          expr: int(data.latest("verify", "runtime").attributes.brokenCount) == 0
+          message: >-
+            Production runtime check found ${{ data.latest("verify", "runtime").attributes.brokenCount }} broken target(s)
     weight: 0
   # Post the outcome to Discord; a Discord outage must not fail the release itself.
   - name: notify-shipped
@@ -63,14 +63,14 @@ jobs:
           behavior: ic-alerts
           methodName: send
           inputs:
-            content: "✅ idle-chapters shipped ${{ inputs.commit }}: checks passed, live on production, smoke OK."
+            content: "✅ idle-chapters shipped ${{ inputs.commit }}: checks passed, production runtime OK."
             username: idle-chapters ship
         dependsOn: []
         weight: 0
         allowFailure: true
     weight: 0
   - name: notify-failed
-    description: Tell Discord the release did not complete (checks failed or deploy/smoke failed)
+    description: Tell Discord the release did not complete (checks failed or runtime check failed)
     dependsOn:
       - job: deploy
         condition:

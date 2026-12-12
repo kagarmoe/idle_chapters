@@ -1,0 +1,22 @@
+type: '@kagarmoe/harness-guard/determinism'
+typeVersion: 2026.12.11.1
+id: c1951fea-a652-4577-b951-a4eeece89035
+name: determinism
+version: 1
+tags: {}
+globalArguments:
+  instructionFiles: ["CLAUDE.md", "AGENTS.md"]
+  featureMapPath: feature-map.json
+  noInlineComments: false
+  archRules:
+    - id: no-print-in-domain
+      description: Domain modules must stay pure and not print to stdout
+      includeGlobs: ["idle_chapters/domain/**/*.py"]
+      pattern: "\\bprint\\("
+      fixHint: Return structured domain results; let idle_chapters/ui handle output.
+    - id: no-pymongo-in-domain
+      description: Domain modules must not import pymongo directly
+      includeGlobs: ["idle_chapters/domain/**/*.py"]
+      pattern: "\\b(import\\s+pymongo|from\\s+pymongo)\\b"
+      fixHint: Keep Mongo access inside idle_chapters/persistence/.
+methods: {}
