@@ -1,0 +1,36 @@
+{
+  "features": [
+    {
+      "name": "content-and-schemas",
+      "files": [
+        "idle_chapters/content/repo.py",
+        "idle_chapters/content/loader.py",
+        "idle_chapters/content/validators.py"
+      ],
+      "tests": ["tests/content"]
+    },
+    {
+      "name": "domain-engine",
+      "files": [
+        "idle_chapters/domain/state.py",
+        "idle_chapters/domain/scene.py",
+        "idle_chapters/domain/encounters.py"
+      ],
+      "tests": ["tests/domain"]
+    },
+    {
+      "name": "persistence",
+      "files": [
+        "idle_chapters/persistence/state_store.py",
+        "idle_chapters/persistence/journal_store.py",
+        "idle_chapters/persistence/mongo.py"
+      ],
+      "tests": ["tests/persistence"]
+    },
+    {
+      "name": "api-and-web",
+      "files": ["idle_chapters/main.py", "apps/web/vite.config.ts"],
+      "tests": ["tests/api"]
+    }
+  ]
+}
