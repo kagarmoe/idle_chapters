@@ -31,10 +31,14 @@ class ViewAction(BaseModel):
     action_id: str
     label: str
 
-    model_config = ConfigDict(json_schema_extra={"example": {
-        "action_id": "rest_longer",
-        "label": "Rest a bit longer",
-    }})
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "action_id": "rest_longer",
+                "label": "Rest a bit longer",
+            }
+        }
+    )
 ```
 
 **ViewModel:**
@@ -46,105 +50,125 @@ class ViewModel(BaseModel):
     visible_items: list[str] = Field(default_factory=list)
     visible_npcs: list[str] = Field(default_factory=list)
 
-    model_config = ConfigDict(json_schema_extra={"example": {
-        "prompt": "The cottage rests in a quiet countryside, with a thatched roof and smoke curling from the chimney.",
-        "scene_id": "cottage_home_tea_arrival_42",
-        "eligible_actions": [
-            {"action_id": "rest_longer", "label": "Rest a bit longer"},
-            {"action_id": "cottage_wake", "label": "Wake in the cottage"},
-        ],
-        "visible_items": [],
-        "visible_npcs": ["npc_baker_elin"],
-    }})
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "prompt": "The cottage rests in a quiet countryside, with a thatched roof and smoke curling from the chimney.",
+                "scene_id": "cottage_home_tea_arrival_42",
+                "eligible_actions": [
+                    {"action_id": "rest_longer", "label": "Rest a bit longer"},
+                    {"action_id": "cottage_wake", "label": "Wake in the cottage"},
+                ],
+                "visible_items": [],
+                "visible_npcs": ["npc_baker_elin"],
+            }
+        }
+    )
 ```
 
 **SessionCreateResponse:**
 ```python
-    model_config = ConfigDict(json_schema_extra={"example": {
-        "session_id": "a1b2c3d4e5f67890abcdef1234567890",
-        "view": {
-            "prompt": "The cottage rests in a quiet countryside, with a thatched roof and smoke curling from the chimney.",
-            "scene_id": "cottage_home_tea_arrival_42",
-            "eligible_actions": [
-                {"action_id": "rest_longer", "label": "Rest a bit longer"},
-                {"action_id": "cottage_wake", "label": "Wake in the cottage"},
-            ],
-            "visible_items": [],
-            "visible_npcs": [],
-        },
-        "journal_page": {
-            "page_id": "jp-a1b2c3",
-            "place_id": "cottage_home",
-            "entry_type": "tea",
-            "mood": "Home",
-            "need": "Permission to rest and recover",
-            "body": "The kettle sang softly. You watched the steam curl and disappear.",
-        },
-    }})
+model_config = ConfigDict(
+    json_schema_extra={
+        "example": {
+            "session_id": "a1b2c3d4e5f67890abcdef1234567890",
+            "view": {
+                "prompt": "The cottage rests in a quiet countryside, with a thatched roof and smoke curling from the chimney.",
+                "scene_id": "cottage_home_tea_arrival_42",
+                "eligible_actions": [
+                    {"action_id": "rest_longer", "label": "Rest a bit longer"},
+                    {"action_id": "cottage_wake", "label": "Wake in the cottage"},
+                ],
+                "visible_items": [],
+                "visible_npcs": [],
+            },
+            "journal_page": {
+                "page_id": "jp-a1b2c3",
+                "place_id": "cottage_home",
+                "entry_type": "tea",
+                "mood": "Home",
+                "need": "Permission to rest and recover",
+                "body": "The kettle sang softly. You watched the steam curl and disappear.",
+            },
+        }
+    }
+)
 ```
 
 **SessionGetResponse:**
 ```python
-    model_config = ConfigDict(json_schema_extra={"example": {
-        "session_id": "a1b2c3d4e5f67890abcdef1234567890",
-        "view": {
-            "prompt": None,
-            "scene_id": None,
-            "eligible_actions": [],
-            "visible_items": [],
-            "visible_npcs": [],
-        },
-        "state": {
-            "current_place_id": "cottage_home",
-            "inventory": {"chamomile": 2, "black_tea": 1},
-            "flags": ["visited_forest"],
-            "time_tick": 5,
-        },
-    }})
+model_config = ConfigDict(
+    json_schema_extra={
+        "example": {
+            "session_id": "a1b2c3d4e5f67890abcdef1234567890",
+            "view": {
+                "prompt": None,
+                "scene_id": None,
+                "eligible_actions": [],
+                "visible_items": [],
+                "visible_npcs": [],
+            },
+            "state": {
+                "current_place_id": "cottage_home",
+                "inventory": {"chamomile": 2, "black_tea": 1},
+                "flags": ["visited_forest"],
+                "time_tick": 5,
+            },
+        }
+    }
+)
 ```
 
 **StepResponse:**
 ```python
-    model_config = ConfigDict(json_schema_extra={"example": {
-        "view": {
-            "prompt": "You stay tucked into the comfort of your cottage. Light drifts through the window.",
-            "scene_id": "cottage_home_tea_arrival_42",
-            "eligible_actions": [
+model_config = ConfigDict(
+    json_schema_extra={
+        "example": {
+            "view": {
+                "prompt": "You stay tucked into the comfort of your cottage. Light drifts through the window.",
+                "scene_id": "cottage_home_tea_arrival_42",
+                "eligible_actions": [
+                    {"action_id": "cottage_wake", "label": "Wake in the cottage"},
+                ],
+                "visible_items": [],
+                "visible_npcs": [],
+            },
+            "journal_page": {
+                "page_id": "jp-d4e5f6",
+                "place_id": "cottage_home",
+                "entry_type": "tea",
+                "mood": "Home",
+                "need": "Permission to rest and recover",
+                "body": "A thin curl of steam rises. Nothing needs to happen yet.",
+            },
+            "choices": [
                 {"action_id": "cottage_wake", "label": "Wake in the cottage"},
             ],
-            "visible_items": [],
-            "visible_npcs": [],
-        },
-        "journal_page": {
-            "page_id": "jp-d4e5f6",
-            "place_id": "cottage_home",
-            "entry_type": "tea",
-            "mood": "Home",
-            "need": "Permission to rest and recover",
-            "body": "A thin curl of steam rises. Nothing needs to happen yet.",
-        },
-        "choices": [
-            {"action_id": "cottage_wake", "label": "Wake in the cottage"},
-        ],
-    }})
+        }
+    }
+)
 ```
 
 **PlayerResponse:**
 ```python
-    model_config = ConfigDict(json_schema_extra={"example": {
-        "player_id": "f1e2d3c4b5a67890abcdef1234567890",
-        "player_info": {
-            "display_name": "Wanderer",
-            "pronouns": "they/them",
-        },
-        "state": {
-            "current_location": "cottage_home",
-            "inventory_counts": {"chamomile": 2},
-            "visit_counts": {"cottage_home": 3},
-            "seen_interactions": {},
-            "flags": ["visited_forest"],
-        },
-    }})
+model_config = ConfigDict(
+    json_schema_extra={
+        "example": {
+            "player_id": "f1e2d3c4b5a67890abcdef1234567890",
+            "player_info": {
+                "display_name": "Wanderer",
+                "pronouns": "they/them",
+            },
+            "state": {
+                "current_location": "cottage_home",
+                "inventory_counts": {"chamomile": 2},
+                "visit_counts": {"cottage_home": 3},
+                "seen_interactions": {},
+                "flags": ["visited_forest"],
+            },
+        }
+    }
+)
 ```
 
 Also add `model_config` examples to the error response models:
@@ -152,27 +176,37 @@ Also add `model_config` examples to the error response models:
 ```python
 # Also add to error response models:
 
+
 class ProblemDetailPlayer(BaseModel):
     ...
-    model_config = ConfigDict(json_schema_extra={"example": {
-        "type": "urn:idle-chapters:error:session_not_found",
-        "title": "That story has found its own ending. You're welcome to begin a new one whenever you'd like.",
-        "status": 404,
-    }})
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "type": "urn:idle-chapters:error:session_not_found",
+                "title": "That story has found its own ending. You're welcome to begin a new one whenever you'd like.",
+                "status": 404,
+            }
+        }
+    )
+
 
 class ProblemDetailDeveloper(BaseModel):
     ...
-    model_config = ConfigDict(json_schema_extra={"example": {
-        "type": "urn:idle-chapters:error:session_not_found",
-        "title": "Session Not Found",
-        "status": 404,
-        "detail": "WHAT: No session exists for abc123.\nMEANS: Nothing was modified.\nDO: Create a new session via POST /v1/sessions.",
-        "instance": "urn:idle-chapters:occurrence:a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-        "effect": "none",
-        "recovery": "terminal",
-        "signal": "NOTICE",
-        "context": {"session_id": "abc123"},
-    }})
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "type": "urn:idle-chapters:error:session_not_found",
+                "title": "Session Not Found",
+                "status": 404,
+                "detail": "WHAT: No session exists for abc123.\nMEANS: Nothing was modified.\nDO: Create a new session via POST /v1/sessions.",
+                "instance": "urn:idle-chapters:occurrence:a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                "effect": "none",
+                "recovery": "terminal",
+                "signal": "NOTICE",
+                "context": {"session_id": "abc123"},
+            }
+        }
+    )
 ```
 
 **Step 2: Verify examples render**
@@ -262,7 +296,11 @@ ACTION_NOT_ELIGIBLE_RESPONSES = {
                             "effect": "none",
                             "recovery": "correctable",
                             "signal": "CAUTION",
-                            "context": {"action_id": "gather_herbs", "session_id": "abc123", "unmet": ["flags_set: visited_garden"]},
+                            "context": {
+                                "action_id": "gather_herbs",
+                                "session_id": "abc123",
+                                "unmet": ["flags_set: visited_garden"],
+                            },
                         },
                     },
                 },
@@ -337,7 +375,7 @@ INTENT_NO_MATCH_RESPONSES = {
                         "summary": "Player projection (default)",
                         "value": {
                             "type": "urn:idle-chapters:error:intent_no_match",
-                            "title": "Hmm, I'm not sure what you mean by \"fly away\". These are the things you could do here: Rest a bit longer, Wake in the cottage.",
+                            "title": 'Hmm, I\'m not sure what you mean by "fly away". These are the things you could do here: Rest a bit longer, Wake in the cottage.',
                             "status": 422,
                         },
                     },
@@ -352,7 +390,11 @@ INTENT_NO_MATCH_RESPONSES = {
                             "effect": "none",
                             "recovery": "correctable",
                             "signal": "CAUTION",
-                            "context": {"input": "fly away", "available_actions": "Rest a bit longer, Wake in the cottage", "session_id": "abc123"},
+                            "context": {
+                                "input": "fly away",
+                                "available_actions": "Rest a bit longer, Wake in the cottage",
+                                "session_id": "abc123",
+                            },
                         },
                     },
                 },
@@ -392,7 +434,10 @@ curl -X POST http://localhost:8000/v1/sessions \\
 **Python (httpx):**
 ```python
 import httpx
-resp = httpx.post("http://localhost:8000/v1/sessions", json={"place_id": "cottage_home"})
+
+resp = httpx.post(
+    "http://localhost:8000/v1/sessions", json={"place_id": "cottage_home"}
+)
 session = resp.json()
 ```
 """)

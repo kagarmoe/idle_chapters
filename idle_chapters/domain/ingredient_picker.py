@@ -177,6 +177,7 @@ def _deterministic_shuffle(
     items: list[dict[str, Any]], seed: int
 ) -> list[dict[str, Any]]:
     """Deterministic ordering based on seed + item id."""
+
     def sort_key(item: dict[str, Any]) -> str:
         item_id = item.get("collectible_id", "")
         return hashlib.md5(f"{seed}:{item_id}".encode()).hexdigest()

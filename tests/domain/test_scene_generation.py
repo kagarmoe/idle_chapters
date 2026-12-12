@@ -38,8 +38,8 @@ def _scene_text(scene_dict: dict) -> str:
 
 def test_generator_returns_three_choices() -> None:
     from idle_chapters.content.repo import ContentRepo
-    from idle_chapters.domain.state import PlayerState
     from idle_chapters.domain.scene_generator import generate_scene
+    from idle_chapters.domain.state import PlayerState
 
     repo = ContentRepo()
     state = PlayerState(
@@ -57,8 +57,8 @@ def test_generator_returns_three_choices() -> None:
 
 def test_generator_determinism() -> None:
     from idle_chapters.content.repo import ContentRepo
-    from idle_chapters.domain.state import PlayerState
     from idle_chapters.domain.scene_generator import generate_scene
+    from idle_chapters.domain.state import PlayerState
 
     repo = ContentRepo()
     state = PlayerState(
@@ -80,21 +80,29 @@ def test_generator_determinism() -> None:
 
 def test_generator_avoids_not_allowed_lexicon(repo_root: Path) -> None:
     from idle_chapters.content.repo import ContentRepo
-    from idle_chapters.domain.state import PlayerState
     from idle_chapters.domain.scene_generator import CHOICES, generate_scene
+    from idle_chapters.domain.state import PlayerState
 
     repo = ContentRepo()
     not_allowed = _load_not_allowed_words(repo_root)
     results = " ".join(result for _, result in CHOICES.values()).lower()
     for place_id in repo.places_by_id:
-        state = PlayerState(session_id="s", current_place_id=place_id, inventory={}, flags=set())
+        state = PlayerState(
+            session_id="s", current_place_id=place_id, inventory={}, flags=set()
+        )
         for seed in range(20):
-            text = _scene_text(_scene_to_dict(generate_scene(state=state, repo=repo, seed=seed)))
+            text = _scene_text(
+                _scene_to_dict(generate_scene(state=state, repo=repo, seed=seed))
+            )
             for word in not_allowed:
-                assert word not in text + results, f"{place_id}/{seed}: disallowed word {word}"
+                assert word not in text + results, (
+                    f"{place_id}/{seed}: disallowed word {word}"
+                )
 
 
-def test_a_lingering_choice_is_told_on_the_next_page_and_unknown_ones_are_refused() -> None:
+def test_a_lingering_choice_is_told_on_the_next_page_and_unknown_ones_are_refused() -> (
+    None
+):
     from idle_chapters.content.repo import ContentRepo
     from idle_chapters.domain.engine import Engine
     from idle_chapters.domain.errors import ActionNotEligible
@@ -102,7 +110,9 @@ def test_a_lingering_choice_is_told_on_the_next_page_and_unknown_ones_are_refuse
     from idle_chapters.domain.state import PlayerState
 
     repo, engine = ContentRepo(), Engine()
-    state = PlayerState(session_id="s", current_place_id="forest_trail", inventory={}, flags=set())
+    state = PlayerState(
+        session_id="s", current_place_id="forest_trail", inventory={}, flags=set()
+    )
     entered = engine.step(state, "enter", None, repo, seed=3)
     choice = entered.choices[0]["choice_id"]
 
@@ -130,8 +140,8 @@ def test_selector_merges_authored_anchors() -> None:
 
 def test_generated_scene_exists_for_all_places() -> None:
     from idle_chapters.content.repo import ContentRepo
-    from idle_chapters.domain.state import PlayerState
     from idle_chapters.domain.scene_generator import generate_scene
+    from idle_chapters.domain.state import PlayerState
 
     repo = ContentRepo()
 

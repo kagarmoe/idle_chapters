@@ -8,6 +8,7 @@ from jsonschema import SchemaError, ValidationError
 
 from idle_chapters.content.schema_utils import load_validator
 
+
 def load_json(path: Path | str, schema_path: Path | str | None = None) -> Any:
     path = Path(path)
     try:
@@ -23,7 +24,9 @@ def load_json(path: Path | str, schema_path: Path | str | None = None) -> Any:
             validator = load_validator(schema_path)
             validator.validate(instance=data)
         except (ValidationError, SchemaError) as exc:
-            raise ValueError(f"Schema validation failed for {path}: {exc.message}") from exc
+            raise ValueError(
+                f"Schema validation failed for {path}: {exc.message}"
+            ) from exc
         except json.JSONDecodeError as exc:
             raise ValueError(f"Failed to load schema: {schema_path}") from exc
 

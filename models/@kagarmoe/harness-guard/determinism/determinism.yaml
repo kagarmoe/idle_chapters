@@ -1,4 +1,4 @@
-type: '@kagarmoe/harness-guard/determinism'
+type: "@kagarmoe/harness-guard/determinism"
 typeVersion: 2026.12.11.1
 id: c1951fea-a652-4577-b951-a4eeece89035
 name: determinism
@@ -7,7 +7,7 @@ tags: {}
 globalArguments:
   instructionFiles: ["CLAUDE.md", "AGENTS.md"]
   featureMapPath: feature-map.json
-  noInlineComments: false
+  noInlineComments: true
   archRules:
     - id: no-print-in-domain
       description: Domain modules must stay pure and not print to stdout

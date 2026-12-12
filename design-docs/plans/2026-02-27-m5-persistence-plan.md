@@ -206,7 +206,13 @@ class StateStore:
         }
         self._collection.update_one(
             {"session_id": session_id},
-            {"$set": doc, "$setOnInsert": {"session_id": session_id, "created_at": datetime.now(timezone.utc).isoformat()}},
+            {
+                "$set": doc,
+                "$setOnInsert": {
+                    "session_id": session_id,
+                    "created_at": datetime.now(timezone.utc).isoformat(),
+                },
+            },
             upsert=True,
         )
 

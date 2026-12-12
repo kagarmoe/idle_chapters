@@ -96,9 +96,7 @@ def render_journal_page(
     return page.to_dict()
 
 
-def _select_template(
-    repo, entry_type: str, seed: int | None = None
-) -> dict[str, Any]:
+def _select_template(repo, entry_type: str, seed: int | None = None) -> dict[str, Any]:
     """Select a journal template for the given entry_type."""
     templates = repo.journal_templates_by_entry_type.get(entry_type, [])
     if not templates:
@@ -231,9 +229,7 @@ def _render_section(
     return hint
 
 
-def _resolve_ingredient_names(
-    ingredient_ids: list[str], repo
-) -> list[str]:
+def _resolve_ingredient_names(ingredient_ids: list[str], repo) -> list[str]:
     """Look up display names for ingredient collectible_ids."""
     names = []
     for item_id in ingredient_ids:
@@ -253,4 +249,5 @@ def _generate_page_id(place_id: str, entry_type: str, seed: int | None) -> str:
 def _current_date() -> str:
     """Return current date as YYYY-MM-DD string."""
     from datetime import date
+
     return date.today().isoformat()

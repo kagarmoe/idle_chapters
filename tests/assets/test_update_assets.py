@@ -20,7 +20,9 @@ def _write_asset(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data))
 
 
-def test_update_asset_file_adds_missing_item_fields(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_update_asset_file_adds_missing_item_fields(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     schema_dir = tmp_path / "schemas"
     assets_dir = tmp_path / "assets"
     schema_dir.mkdir()
@@ -35,12 +37,12 @@ def test_update_asset_file_adds_missing_item_fields(monkeypatch: pytest.MonkeyPa
                     "type": "object",
                     "properties": {
                         "identifier": {"type": "string"},
-                        "notes": {"type": "string", "default": "gentle"}
-                    }
+                        "notes": {"type": "string", "default": "gentle"},
+                    },
                 },
-                "default": []
+                "default": [],
             }
-        }
+        },
     }
 
     schema_path = schema_dir / "demo.schema.json"
@@ -60,7 +62,9 @@ def test_update_asset_file_adds_missing_item_fields(monkeypatch: pytest.MonkeyPa
     assert result["demo"] == ["items[].notes"]
 
 
-def test_update_asset_file_inserts_missing_root_property(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_update_asset_file_inserts_missing_root_property(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     schema_dir = tmp_path / "schemas"
     assets_dir = tmp_path / "assets"
     schema_dir.mkdir()
@@ -73,11 +77,11 @@ def test_update_asset_file_inserts_missing_root_property(monkeypatch: pytest.Mon
                 "type": "array",
                 "items": {
                     "type": "object",
-                    "properties": {"label": {"type": "string"}}
+                    "properties": {"label": {"type": "string"}},
                 },
-                "default": []
+                "default": [],
             }
-        }
+        },
     }
 
     schema_path = schema_dir / "demo.schema.json"
@@ -96,7 +100,9 @@ def test_update_asset_file_inserts_missing_root_property(monkeypatch: pytest.Mon
     assert result["demo"] == ["things"]
 
 
-def test_update_all_assets_processes_schema_map(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_update_all_assets_processes_schema_map(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     written = {"count": 0}
 
     original_write = update_assets._write_json

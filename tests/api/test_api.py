@@ -7,7 +7,6 @@ import pytest
 from idle_chapters.domain.engine import Engine
 from idle_chapters.domain.state import PlayerState
 
-
 # -- Stub stores (in-memory, no MongoDB) --
 
 
@@ -239,7 +238,9 @@ def test_each_step_is_seeded_from_session_and_page_count(service) -> None:
     import hashlib
 
     def expected(session_id: str, pages: int) -> int:
-        return int.from_bytes(hashlib.sha256(f"{session_id}:{pages}".encode()).digest()[:8], "big")
+        return int.from_bytes(
+            hashlib.sha256(f"{session_id}:{pages}".encode()).digest()[:8], "big"
+        )
 
     session_id, created = service.create_session()
     stepped = service.perform_action(session_id, created.choices[0]["action_id"])
@@ -428,14 +429,18 @@ def _store_snapshot(stores, session_id):
     import copy
 
     state_store, journal_store, event_store = stores
-    return copy.deepcopy((
-        state_store.get_state(session_id),
-        journal_store.list_pages(session_id),
-        event_store.list_events(session_id),
-    ))
+    return copy.deepcopy(
+        (
+            state_store.get_state(session_id),
+            journal_store.list_pages(session_id),
+            event_store.list_events(session_id),
+        )
+    )
 
 
-def test_resume_returns_current_node_and_last_page_without_writing(service, stores) -> None:
+def test_resume_returns_current_node_and_last_page_without_writing(
+    service, stores
+) -> None:
     session_id, created = service.create_session()
     assert created.choices
     before = _store_snapshot(stores, session_id)
@@ -447,14 +452,18 @@ def test_resume_returns_current_node_and_last_page_without_writing(service, stor
     assert _store_snapshot(stores, session_id) == before
 
 
-def test_resume_without_an_authored_node_returns_no_choices_and_writes_nothing(service, stores) -> None:
+def test_resume_without_an_authored_node_returns_no_choices_and_writes_nothing(
+    service, stores
+) -> None:
     from dataclasses import replace
 
     session_id, _ = service.create_session()
     state_store = stores[0]
     saved = state_store.get_state(session_id)
     # A scene the saved seed does not roll: nothing to rebuild.
-    state_store.upsert_state(session_id, replace(saved, current_scene_id="gone", current_node_id=None))
+    state_store.upsert_state(
+        session_id, replace(saved, current_scene_id="gone", current_node_id=None)
+    )
     before = _store_snapshot(stores, session_id)
 
     resumed = service.resume(session_id)
@@ -476,5 +485,3 @@ def test_resume_reports_an_engine_failure_as_a_game_error(service, monkeypatch) 
     with pytest.raises(GameError) as caught:
         service.resume(session_id)
     assert caught.value.kind == ErrorKind.ENGINE_FAILURE
-
-

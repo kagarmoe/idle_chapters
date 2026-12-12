@@ -44,11 +44,17 @@ class InvalidClient(DummyClient):
         return "not json", {}
 
 
-def test_backfill_assets_updates_blank_fields(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_backfill_assets_updates_blank_fields(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     assets_dir = tmp_path / "assets"
     assets_dir.mkdir()
     asset_path = assets_dir / "demo.json"
-    asset_path.write_text(json.dumps({"items": [{"item_id": "sample", "display_name": "Sample", "notes": ""}]}))
+    asset_path.write_text(
+        json.dumps(
+            {"items": [{"item_id": "sample", "display_name": "Sample", "notes": ""}]}
+        )
+    )
 
     tone_path = _prepare_env(tmp_path)
 
@@ -66,7 +72,9 @@ def test_backfill_assets_updates_blank_fields(monkeypatch: pytest.MonkeyPatch, t
     assert client.calls
 
 
-def test_backfill_assets_skips_when_no_blank(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_backfill_assets_skips_when_no_blank(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     assets_dir = tmp_path / "assets"
     assets_dir.mkdir()
     asset_path = assets_dir / "demo.json"
@@ -77,13 +85,17 @@ def test_backfill_assets_skips_when_no_blank(monkeypatch: pytest.MonkeyPatch, tm
     monkeypatch.setattr(backfill_module, "ASSETS_DIR", assets_dir)
     monkeypatch.setattr(backfill_module, "TONE_CONTRACT_PATH", tone_path)
 
-    monkeypatch.setattr(backfill_module, "ChatGPTQuery", lambda *args, **kwargs: FailingClient())
+    monkeypatch.setattr(
+        backfill_module, "ChatGPTQuery", lambda *args, **kwargs: FailingClient()
+    )
 
     updated = backfill_module.backfill_assets("demo")
     assert updated == []
 
 
-def test_backfill_assets_invalid_json(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_backfill_assets_invalid_json(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     assets_dir = tmp_path / "assets"
     assets_dir.mkdir()
     asset_path = assets_dir / "demo.json"
@@ -94,13 +106,17 @@ def test_backfill_assets_invalid_json(monkeypatch: pytest.MonkeyPatch, tmp_path:
     monkeypatch.setattr(backfill_module, "ASSETS_DIR", assets_dir)
     monkeypatch.setattr(backfill_module, "TONE_CONTRACT_PATH", tone_path)
 
-    monkeypatch.setattr(backfill_module, "ChatGPTQuery", lambda *args, **kwargs: InvalidClient())
+    monkeypatch.setattr(
+        backfill_module, "ChatGPTQuery", lambda *args, **kwargs: InvalidClient()
+    )
 
     with pytest.raises(ValueError):
         backfill_module.backfill_assets("demo")
 
 
-def test_backfill_all_assets_runs_every_asset(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_backfill_all_assets_runs_every_asset(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     assets_dir = tmp_path / "assets"
     assets_dir.mkdir()
     (assets_dir / "alpha.json").write_text(json.dumps({"items": [{"notes": ""}]}))
@@ -121,7 +137,9 @@ def test_backfill_all_assets_runs_every_asset(monkeypatch: pytest.MonkeyPatch, t
     assert client.calls
 
 
-def test_backfill_all_assets_respects_exclude(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_backfill_all_assets_respects_exclude(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     assets_dir = tmp_path / "assets"
     assets_dir.mkdir()
     (assets_dir / "alpha.json").write_text(json.dumps({"items": [{"notes": ""}]}))
@@ -139,7 +157,9 @@ def test_backfill_all_assets_respects_exclude(monkeypatch: pytest.MonkeyPatch, t
     assert results == {}
 
 
-def test_backfill_all_assets_uses_updated_assets(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_backfill_all_assets_uses_updated_assets(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     assets_dir = tmp_path / "assets"
     assets_dir.mkdir()
     (assets_dir / "alpha.json").write_text(json.dumps({"items": [{"notes": ""}]}))
@@ -153,7 +173,9 @@ def test_backfill_all_assets_uses_updated_assets(monkeypatch: pytest.MonkeyPatch
     client = DummyClient()
     monkeypatch.setattr(backfill_module, "ChatGPTQuery", lambda *args, **kwargs: client)
 
-    results = backfill_module.backfill_all_assets(updated_assets={"alpha.json": ["items"]})
+    results = backfill_module.backfill_all_assets(
+        updated_assets={"alpha.json": ["items"]}
+    )
 
     assert "alpha" in results
     assert "beta" not in results

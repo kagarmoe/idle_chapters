@@ -6,25 +6,58 @@ from typing import Any
 from idle_chapters.domain.errors import InvalidLocation
 from idle_chapters.domain.scene import Scene
 
-
 # Each family is shaped like one structural interaction type (interactions_design.md §2):
 # (interaction_type, the senses it can draw on, its sentence). {A}/{a} is a sensory anchor.
 FAMILIES = {
     "arrival": ("ambient_ack", ("sight", "smell", "sound"), "{A}, all around you."),
-    "small_find": ("light_request", ("sight",), "Near the {a}, something small catches your eye."),
-    "offer_help": ("micro_offer", ("sight", "smell", "sound"), "{A}. There is a good spot to sit, if you would like one."),
-    "quiet_notice": ("ambient_ack", ("sight", "smell", "sound"), "For a moment there is only {a}."),
-    "threshold_call": ("threshold_adjacent", ("sight",), "Past the {a}, the way goes on. It will keep."),
+    "small_find": (
+        "light_request",
+        ("sight",),
+        "Near the {a}, something small catches your eye.",
+    ),
+    "offer_help": (
+        "micro_offer",
+        ("sight", "smell", "sound"),
+        "{A}. There is a good spot to sit, if you would like one.",
+    ),
+    "quiet_notice": (
+        "ambient_ack",
+        ("sight", "smell", "sound"),
+        "For a moment there is only {a}.",
+    ),
+    "threshold_call": (
+        "threshold_adjacent",
+        ("sight",),
+        "Past the {a}, the way goes on. It will keep.",
+    ),
 }
 
 # Choices in a generated scene: lingering, never a task. Each tells what you did on the next page.
 CHOICES = {
-    "pause_and_breathe": ("Pause and breathe", "You pause and breathe in slowly, letting the moment be what it is."),
-    "notice_a_detail": ("Notice a detail", "You let your eyes rest on one small thing for as long as you like."),
-    "sip_and_reflect": ("Sip and reflect", "You take a slow sip of water and let your thoughts wander where they will."),
-    "wander_softly": ("Wander softly", "You wander a few easy steps, with nowhere you need to be."),
-    "listen_closely": ("Listen closely", "You listen for a while. Small sounds come and go."),
-    "jot_a_small_note": ("Jot a small note", "You jot a line or two in the margin of your journal."),
+    "pause_and_breathe": (
+        "Pause and breathe",
+        "You pause and breathe in slowly, letting the moment be what it is.",
+    ),
+    "notice_a_detail": (
+        "Notice a detail",
+        "You let your eyes rest on one small thing for as long as you like.",
+    ),
+    "sip_and_reflect": (
+        "Sip and reflect",
+        "You take a slow sip of water and let your thoughts wander where they will.",
+    ),
+    "wander_softly": (
+        "Wander softly",
+        "You wander a few easy steps, with nowhere you need to be.",
+    ),
+    "listen_closely": (
+        "Listen closely",
+        "You listen for a while. Small sounds come and go.",
+    ),
+    "jot_a_small_note": (
+        "Jot a small note",
+        "You jot a line or two in the margin of your journal.",
+    ),
 }
 
 _PHRASE = {"sight": "{w}", "smell": "the smell of {w}", "sound": "the sound of {w}"}
@@ -38,7 +71,9 @@ def _not_allowed_words(repo) -> set[str]:
     return words
 
 
-def _sensory_words(repo, place_id: str, zone_id: str | None, disallowed: set[str]) -> list[tuple[str, str]]:
+def _sensory_words(
+    repo, place_id: str, zone_id: str | None, disallowed: set[str]
+) -> list[tuple[str, str]]:
     """(sense, word) pairs for this place, from lexicon keys like smell_forest; never a not-allowed word."""
     pairs = []
     for key, entry in repo.lexicon_by_key.items():
@@ -46,7 +81,11 @@ def _sensory_words(repo, place_id: str, zone_id: str | None, disallowed: set[str
         if entry.get("lexicon_type") != "Sensory" or sense not in _PHRASE:
             continue
         if entry.get("scope") in ("Global", place_id, zone_id):
-            pairs += [(sense, w) for w in entry.get("words", []) if all(bad not in w.lower() for bad in disallowed)]
+            pairs += [
+                (sense, w)
+                for w in entry.get("words", [])
+                if all(bad not in w.lower() for bad in disallowed)
+            ]
     return pairs
 
 
@@ -54,15 +93,27 @@ def _prompt(family: str, pairs: list[tuple[str, str]], repo, rng: random.Random)
     _, senses, sentence = FAMILIES[family]
     usable = [(s, w) for s, w in pairs if s in senses]
     if not usable:
-        feelings = [w for e in repo.lexicon_by_key.values() if e.get("lexicon_type") == "Emotion" for w in e.get("words", [])]
-        return f"Everything here feels {rng.choice(feelings)}." if feelings else "A quiet moment, just as it is."
+        feelings = [
+            w
+            for e in repo.lexicon_by_key.values()
+            if e.get("lexicon_type") == "Emotion"
+            for w in e.get("words", [])
+        ]
+        return (
+            f"Everything here feels {rng.choice(feelings)}."
+            if feelings
+            else "A quiet moment, just as it is."
+        )
     sense, word = rng.choice(usable)
     anchor = _PHRASE[sense].format(w=word)
     return sentence.format(A=anchor[0].upper() + anchor[1:], a=anchor)
 
 
 def _choices(rng: random.Random) -> list[dict[str, Any]]:
-    return [{"choice_id": cid, "label": CHOICES[cid][0], "effects": {}} for cid in rng.sample(sorted(CHOICES), k=3)]
+    return [
+        {"choice_id": cid, "label": CHOICES[cid][0], "effects": {}}
+        for cid in rng.sample(sorted(CHOICES), k=3)
+    ]
 
 
 def generate_scene(state, repo, seed: int | None = None) -> Scene:
@@ -76,7 +127,9 @@ def generate_scene(state, repo, seed: int | None = None) -> Scene:
     entry_type = "spell" if place.get("is_threshold") else "tea"
     family = rng.choice(sorted(FAMILIES))
 
-    pairs = _sensory_words(repo, state.current_place_id, zone_id, _not_allowed_words(repo))
+    pairs = _sensory_words(
+        repo, state.current_place_id, zone_id, _not_allowed_words(repo)
+    )
     prompt = _prompt(family, pairs, repo, rng)
 
     scene_id = f"{state.current_place_id}_{entry_type}_{family}"

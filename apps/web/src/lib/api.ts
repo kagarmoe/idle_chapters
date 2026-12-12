@@ -5,10 +5,6 @@
  * The API is served on the page's own origin (Vercel Services in production, the Vite proxy in dev).
  */
 
-// ---------------------------------------------------------------------------
-// Types — derived from docs/openapi.json component schemas
-// ---------------------------------------------------------------------------
-
 export interface ViewAction {
 	action_id: string;
 	label: string;
@@ -83,10 +79,6 @@ export interface ProblemDetailDeveloper {
 
 export type ProblemDetail = ProblemDetailPlayer | ProblemDetailDeveloper;
 
-// ---------------------------------------------------------------------------
-// Client
-// ---------------------------------------------------------------------------
-
 class ApiError extends Error {
 	public problemDetail: ProblemDetailPlayer | null;
 
@@ -125,10 +117,6 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 	return res.json() as Promise<T>;
 }
 
-// ---------------------------------------------------------------------------
-// Sessions
-// ---------------------------------------------------------------------------
-
 export const sessions = {
 	create(req?: SessionCreateRequest): Promise<SessionCreateResponse> {
 		return request('POST', '/v1/sessions', req);
@@ -165,10 +153,6 @@ export const sessions = {
 		);
 	}
 };
-
-// ---------------------------------------------------------------------------
-// World
-// ---------------------------------------------------------------------------
 
 export const world = {
 	manifest(): Promise<WorldManifest> {

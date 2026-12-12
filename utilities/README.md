@@ -41,7 +41,9 @@ from utilities.backfill_assets import backfill_all_assets
 from utilities import update_assets
 
 updated_assets = update_assets.update_asset_file()
-overall_updates = backfill_all_assets(updated_assets=updated_assets, exclude=["session"])
+overall_updates = backfill_all_assets(
+    updated_assets=updated_assets, exclude=["session"]
+)
 print(overall_updates)
 ```
 

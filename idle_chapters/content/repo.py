@@ -1,14 +1,17 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from idle_chapters.content.loader import load_json
 from idle_chapters.content.manifest import ContentManifest
 
 
-def _index_by_id(items: Iterable[dict[str, Any]], id_key: str, source: str) -> dict[str, dict[str, Any]]:
+def _index_by_id(
+    items: Iterable[dict[str, Any]], id_key: str, source: str
+) -> dict[str, dict[str, Any]]:
     index: dict[str, dict[str, Any]] = {}
     for item in items:
         if id_key not in item:
@@ -29,7 +32,9 @@ def find_content_root(start: Path) -> Path:
 
 
 class ContentRepo:
-    def __init__(self, root: Path | str | None = None, manifest: ContentManifest | None = None) -> None:
+    def __init__(
+        self, root: Path | str | None = None, manifest: ContentManifest | None = None
+    ) -> None:
         self.root = Path(root) if root else find_content_root(Path(__file__))
         self.manifest = manifest or ContentManifest()
 
@@ -85,7 +90,9 @@ class ContentRepo:
                 item = dict(item)
                 item["collectible_id"] = item_id
             collectibles.append(item)
-        self.collectibles_by_id = _index_by_id(collectibles, "collectible_id", "collectibles")
+        self.collectibles_by_id = _index_by_id(
+            collectibles, "collectible_id", "collectibles"
+        )
 
     def _load_npcs(self) -> None:
         path = self.root / self.manifest.assets["npcs"]
@@ -98,7 +105,9 @@ class ContentRepo:
         schema = self.root / self.manifest.schemas["interactions"]
         data = load_json(path, schema_path=schema) or {}
         interactions = data.get("interactions", [])
-        self.interactions_by_id = _index_by_id(interactions, "interaction_id", "interactions")
+        self.interactions_by_id = _index_by_id(
+            interactions, "interaction_id", "interactions"
+        )
 
         by_npc_kind: dict[str, list[dict[str, Any]]] = defaultdict(list)
         by_place_id: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -186,7 +195,9 @@ class ContentRepo:
         data = load_json(path, schema_path=schema) or {}
         templates = data.get("templates", [])
 
-        self.journal_templates_by_id = _index_by_id(templates, "template_id", "journal_templates")
+        self.journal_templates_by_id = _index_by_id(
+            templates, "template_id", "journal_templates"
+        )
 
         by_entry_type: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for template in templates:

@@ -79,7 +79,10 @@ class TestPlayerMessage:
             kind=ErrorKind.INTENT_NO_MATCH,
             effect=Effect.NONE,
             recovery=Recovery.CORRECTABLE,
-            context={"input": "dance", "available_actions": "make tea, sit by the fire"},
+            context={
+                "input": "dance",
+                "available_actions": "make tea, sit by the fire",
+            },
         )
         assert err.player_message == (
             'Hmm, I\'m not sure what you mean by "dance". '
@@ -93,7 +96,10 @@ class TestPlayerMessage:
             recovery=Recovery.CORRECTABLE,
             context={},
         )
-        assert err.player_message == "I didn't quite catch that. What would you like to do?"
+        assert (
+            err.player_message
+            == "I didn't quite catch that. What would you like to do?"
+        )
 
     def test_project_player_title_equals_player_message(self):
         err = GameError(
@@ -114,25 +120,26 @@ Expected: FAIL with `AttributeError: 'GameError' object has no attribute 'player
 In `idle_chapters/services/errors.py`, replace the body of `project_player()` (lines 161-175) with:
 
 ```python
-    @property
-    def player_message(self) -> str:
-        """Tone-contract message rendered from assets/error_templates.json."""
-        templates = _load_templates()
-        entry = templates.get(self.kind.value, {})
-        template = entry.get("template", "")
-        fallback = entry.get("fallback", "Something unexpected happened.")
-        try:
-            return template.format(**self.context) if template else fallback
-        except (KeyError, IndexError):
-            return fallback
+@property
+def player_message(self) -> str:
+    """Tone-contract message rendered from assets/error_templates.json."""
+    templates = _load_templates()
+    entry = templates.get(self.kind.value, {})
+    template = entry.get("template", "")
+    fallback = entry.get("fallback", "Something unexpected happened.")
+    try:
+        return template.format(**self.context) if template else fallback
+    except (KeyError, IndexError):
+        return fallback
 
-    def project_player(self) -> dict[str, Any]:
-        """Minimal RFC 9457: type, title (rendered template), status."""
-        return {
-            "type": self.type_uri,
-            "title": self.player_message,
-            "status": self.http_status,
-        }
+
+def project_player(self) -> dict[str, Any]:
+    """Minimal RFC 9457: type, title (rendered template), status."""
+    return {
+        "type": self.type_uri,
+        "title": self.player_message,
+        "status": self.http_status,
+    }
 ```
 
 - [ ] **Step 4: Run the full services + API test suites to verify no regression**
@@ -496,19 +503,22 @@ Replace `save_player`'s except clause (lines 30-31) — same pattern in `_save_p
 In `_select_pronouns`, replace line 105 `print("Please choose a valid option (1-6).")`:
 
 ```python
-        print_error(invalid_choice(
-            choice,
-            ["she/her", "he/him", "they/them", "ze/hir", "you/your", "exit"],
-        ))
+print_error(
+    invalid_choice(
+        choice,
+        ["she/her", "he/him", "they/them", "ze/hir", "you/your", "exit"],
+    )
+)
 ```
 
 In `select_player`, replace line 178 `print("\nHmm, that doesn't seem like one of the choices. Try again?\n")`:
 
 ```python
-        labels = [
-            p.get("player_info", {}).get("display_name") or "friend" for p in players
-        ] + ["create a new player", "exit"]
-        print_error(invalid_choice(choice, labels))
+labels = [p.get("player_info", {}).get("display_name") or "friend" for p in players] + [
+    "create a new player",
+    "exit",
+]
+print_error(invalid_choice(choice, labels))
 ```
 
 In `_validate_player`, replace line 120 `print(f"Player data failed schema validation: {exc.message}")`:

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from idle_chapters.persistence.mongo import get_db
@@ -37,11 +37,17 @@ class StateStore:
                 "current_scene_id": state.current_scene_id,
                 "current_node_id": state.current_node_id,
             },
-            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(UTC).isoformat(),
         }
         self._collection.update_one(
             {"session_id": session_id},
-            {"$set": doc, "$setOnInsert": {"session_id": session_id, "created_at": datetime.now(timezone.utc).isoformat()}},
+            {
+                "$set": doc,
+                "$setOnInsert": {
+                    "session_id": session_id,
+                    "created_at": datetime.now(UTC).isoformat(),
+                },
+            },
             upsert=True,
         )
 

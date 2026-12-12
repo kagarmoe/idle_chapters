@@ -6,9 +6,16 @@ from fastapi import APIRouter, Depends
 from pymongo.database import Database
 
 from idle_chapters.api.deps import get_db
-from idle_chapters.api.models import PlayerCreateRequest, PlayerResponse, PlayerState, PlayerUpdateRequest
-from idle_chapters.api.routers.error_helpers import PLAYER_NOT_FOUND_RESPONSES, raise_player_not_found
-
+from idle_chapters.api.models import (
+    PlayerCreateRequest,
+    PlayerResponse,
+    PlayerState,
+    PlayerUpdateRequest,
+)
+from idle_chapters.api.routers.error_helpers import (
+    PLAYER_NOT_FOUND_RESPONSES,
+    raise_player_not_found,
+)
 
 router = APIRouter(prefix="/v1/players", tags=["players"])
 
@@ -43,11 +50,17 @@ def create_player(
         "pronouns": request.pronouns_key or "unspecified",
     }
     state = PlayerState().model_dump()
-    db["players"].insert_one({"_id": player_id, "player_info": player_info, "state": state})
-    return _build_player_response(player_id, {"player_info": player_info, "state": state})
+    db["players"].insert_one(
+        {"_id": player_id, "player_info": player_info, "state": state}
+    )
+    return _build_player_response(
+        player_id, {"player_info": player_info, "state": state}
+    )
 
 
-@router.get("/{player_id}", response_model=PlayerResponse, responses=PLAYER_NOT_FOUND_RESPONSES)
+@router.get(
+    "/{player_id}", response_model=PlayerResponse, responses=PLAYER_NOT_FOUND_RESPONSES
+)
 def get_player(player_id: str, db: Database = Depends(get_db)) -> PlayerResponse:
     record = db["players"].find_one({"_id": player_id})
     if record is None:
@@ -55,7 +68,9 @@ def get_player(player_id: str, db: Database = Depends(get_db)) -> PlayerResponse
     return _build_player_response(player_id, record)
 
 
-@router.patch("/{player_id}", response_model=PlayerResponse, responses=PLAYER_NOT_FOUND_RESPONSES)
+@router.patch(
+    "/{player_id}", response_model=PlayerResponse, responses=PLAYER_NOT_FOUND_RESPONSES
+)
 def update_player(
     player_id: str, request: PlayerUpdateRequest, db: Database = Depends(get_db)
 ) -> PlayerResponse:

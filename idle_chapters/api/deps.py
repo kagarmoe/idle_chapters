@@ -7,7 +7,6 @@ from idle_chapters.domain.engine import Engine
 from idle_chapters.services.errors import Effect, ErrorKind, GameError, Recovery
 from idle_chapters.services.session_service import SessionService
 
-
 _CONTENT_REPO = None
 _ENGINE = Engine()
 

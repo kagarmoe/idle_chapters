@@ -5,8 +5,11 @@ from jsonschema import SchemaError, ValidationError
 
 from idle_chapters.content.loader import load_json
 from idle_chapters.content.schema_utils import load_validator
+
 _here = Path(__file__).resolve()
-REPO_ROOT = next(p for p in _here.parents if (p / "assets").is_dir() and (p / "schemas").is_dir())
+REPO_ROOT = next(
+    p for p in _here.parents if (p / "assets").is_dir() and (p / "schemas").is_dir()
+)
 COLLECTIBLES_FILE = REPO_ROOT / "assets" / "collectibles.json"
 INVENTORY_DIR = REPO_ROOT / "assets" / "inventories"
 INVENTORY_SCHEMA = REPO_ROOT / "schemas" / "collectibles.schema.json"
@@ -41,7 +44,11 @@ def load_inventory(player_id):
     except (ValueError, FileNotFoundError):
         print("Inventory file is invalid; starting with an empty inventory.")
         return set()
-    return {item.get("item_id") for item in data.get("collectibles", []) if item.get("item_id")}
+    return {
+        item.get("item_id")
+        for item in data.get("collectibles", [])
+        if item.get("item_id")
+    }
 
 
 def save_inventory(player_id, inventory_ids):
@@ -60,4 +67,6 @@ def save_inventory(player_id, inventory_ids):
     payload = {"collectibles": inventory_items}
     if not _validate_inventory(payload):
         return
-    inventory_path(player_id).write_text(json.dumps(payload, indent=4), encoding="utf-8")
+    inventory_path(player_id).write_text(
+        json.dumps(payload, indent=4), encoding="utf-8"
+    )

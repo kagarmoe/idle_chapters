@@ -44,17 +44,24 @@ The domain raises typed exceptions that carry only domain-relevant data. The dom
 class SessionNotFound(Exception):
     def __init__(self, session_id: str): ...
 
+
 class ActionNotEligible(Exception):
-    def __init__(self, action_id: str, session_id: str, unmet_conditions: list[str]): ...
+    def __init__(
+        self, action_id: str, session_id: str, unmet_conditions: list[str]
+    ): ...
+
 
 class IntentNoMatch(Exception):
     def __init__(self, input_text: str, available_actions: list[str]): ...
 
+
 class InsufficientInventory(Exception):
     def __init__(self, item_id: str, required: int, available: int): ...
 
+
 class InvalidLocation(Exception):
     def __init__(self, location_id: str): ...
+
 
 class SceneNotAvailable(Exception):
     def __init__(self, session_id: str): ...

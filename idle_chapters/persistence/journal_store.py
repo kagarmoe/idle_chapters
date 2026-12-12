@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from idle_chapters.persistence.mongo import get_db
@@ -22,7 +22,7 @@ class JournalStore:
         """Append a journal page for the given session."""
         doc = dict(page)
         doc["session_id"] = session_id
-        doc["created_at"] = datetime.now(timezone.utc).isoformat()
+        doc["created_at"] = datetime.now(UTC).isoformat()
         self._collection.insert_one(doc)
 
     def count_pages(self, session_id: str) -> int:

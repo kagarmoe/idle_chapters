@@ -18,11 +18,18 @@ def pick_recipe(state: PlayerState, repo, seed: int | None) -> dict | None:
         return hour in {t.lower() for t in r.get("allowed_times", [])}
 
     def held(r: dict) -> bool:
-        return any(i.get("role") == "base" and state.inventory.get(i.get("ingredient_ref"), 0) > 0
-                   for i in r.get("ingredients", []))
+        return any(
+            i.get("role") == "base"
+            and state.inventory.get(i.get("ingredient_ref"), 0) > 0
+            for i in r.get("ingredients", [])
+        )
 
-    for tier in ([r for r in recipes if suits(r) and held(r)], [r for r in recipes if suits(r)],
-                 [r for r in recipes if held(r)], recipes):
+    for tier in (
+        [r for r in recipes if suits(r) and held(r)],
+        [r for r in recipes if suits(r)],
+        [r for r in recipes if held(r)],
+        recipes,
+    ):
         if tier:
             return tier[(seed or 0) % len(tier)]
     return None

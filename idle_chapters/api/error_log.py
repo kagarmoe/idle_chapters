@@ -15,6 +15,11 @@ def route_of(request: Request) -> str:
 
 
 def log_error(level: str, source: str, **fields: object) -> None:
-    line = {"event": "error", "level": level, "source": source,
-            "commit": os.getenv("VERCEL_GIT_COMMIT_SHA"), **fields}
+    line = {
+        "event": "error",
+        "level": level,
+        "source": source,
+        "commit": os.getenv("VERCEL_GIT_COMMIT_SHA"),
+        **fields,
+    }
     print(json.dumps(line, default=str), file=sys.stderr, flush=True)

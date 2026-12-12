@@ -22,7 +22,9 @@ def apply_effects(state: PlayerState, effects: dict) -> PlayerState:
         current = inventory.get(item, 0)
         if current < qty:
             raise InsufficientInventory(
-                item_id=item, required=qty, available=current,
+                item_id=item,
+                required=qty,
+                available=current,
             )
         new_qty = current - qty
         if new_qty == 0:

@@ -80,7 +80,6 @@ export function classify(
   };
 }
 
-// Runs on every call: a wrong rule must fail loudly before it deletes anything.
 function selfCheck(): void {
   const prs: Pr[] = [
     { number: 1, state: "MERGED", headRefName: "done", headRefOid: "a" },

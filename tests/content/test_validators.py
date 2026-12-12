@@ -7,12 +7,36 @@ def _minimal_repo() -> SimpleNamespace:
     return SimpleNamespace(
         places_by_id={"place_1": {"place_id": "place_1"}},
         npcs_by_id={"npc_1": {"npc_id": "npc_1", "home_location_id": "place_1"}},
-        collectibles_by_id={"item_1": {"collectible_id": "item_1", "origin_scope": "place", "origin_ref": "place_1"}},
-        interactions_by_id={"interaction_1": {"interaction_id": "interaction_1", "conditions": {"place_id": "place_1", "npc_id": "npc_1"}}},
-        tea_by_id={"tea_1": {"tea_id": "tea_1", "ingredients": [{"ingredient_ref": "item_1", "role": "base", "amount_hint": "1 tsp"}]}},
+        collectibles_by_id={
+            "item_1": {
+                "collectible_id": "item_1",
+                "origin_scope": "place",
+                "origin_ref": "place_1",
+            }
+        },
+        interactions_by_id={
+            "interaction_1": {
+                "interaction_id": "interaction_1",
+                "conditions": {"place_id": "place_1", "npc_id": "npc_1"},
+            }
+        },
+        tea_by_id={
+            "tea_1": {
+                "tea_id": "tea_1",
+                "ingredients": [
+                    {"ingredient_ref": "item_1", "role": "base", "amount_hint": "1 tsp"}
+                ],
+            }
+        },
         spells_by_id={},
         lexicon_by_key={},
-        actions_by_id={"go": {"action_id": "go", "when": {"location": "place_1"}, "effects": {"move_to": "place_1"}}},
+        actions_by_id={
+            "go": {
+                "action_id": "go",
+                "when": {"location": "place_1"},
+                "effects": {"move_to": "place_1"},
+            }
+        },
     )
 
 

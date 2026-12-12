@@ -46,7 +46,14 @@ def test_apply_effects_prevents_negative_inventory() -> None:
 
 
 def _at(place: str, visits: dict[str, int]) -> PlayerState:
-    return PlayerState(session_id="s", current_place_id=place, inventory={}, flags=set(), time_tick=0, visit_counts=visits)
+    return PlayerState(
+        session_id="s",
+        current_place_id=place,
+        inventory={},
+        flags=set(),
+        time_tick=0,
+        visit_counts=visits,
+    )
 
 
 def test_move_to_a_new_place_counts_an_arrival() -> None:

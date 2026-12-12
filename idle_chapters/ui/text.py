@@ -27,7 +27,11 @@ def wrap_text(text, width=None):
         if not paragraph:
             lines.append("")
             continue
-        lines.append(textwrap.fill(paragraph, width=width, initial_indent=indent, subsequent_indent=indent))
+        lines.append(
+            textwrap.fill(
+                paragraph, width=width, initial_indent=indent, subsequent_indent=indent
+            )
+        )
     return "\n\n".join(lines)
 
 

@@ -31,8 +31,14 @@ def match_intent(clause: str, choices: list[dict], repo) -> str | None:
         choice_id = choice.get("action_id") or choice.get("choice_id")
         sig = (repo.actions_by_id.get(choice_id) or {}).get("intent_signature", {})
         phrases = [*sig.get("phrases", []), choice.get("label", "")]
-        scores = [(2, len(p)) for p in map(normalize, phrases) if p and f" {p} " in padded]
-        scores += [(1, len(k)) for k in map(normalize, sig.get("keywords", [])) if k and f" {k} " in padded]
+        scores = [
+            (2, len(p)) for p in map(normalize, phrases) if p and f" {p} " in padded
+        ]
+        scores += [
+            (1, len(k))
+            for k in map(normalize, sig.get("keywords", []))
+            if k and f" {k} " in padded
+        ]
         score = max(scores, default=(0, 0))
         if score > best_score:
             best, best_score = choice_id, score

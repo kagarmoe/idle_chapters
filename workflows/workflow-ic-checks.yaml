@@ -20,6 +20,7 @@ jobs:
               - web-check
               - web-build
               - e2e-web
+              - swamp-fmt
         dependsOn: []
         weight: 0
         allowFailure: false

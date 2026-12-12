@@ -5,15 +5,13 @@ import logging
 from uuid import uuid4
 
 from idle_chapters.domain.engine import Engine
-from idle_chapters.domain.intent import match_intent, split_clauses
 from idle_chapters.domain.errors import (
     ActionNotEligible,
     InsufficientInventory,
-    IntentNoMatch,
     InvalidLocation,
     SceneNotAvailable,
-    SessionNotFound,
 )
+from idle_chapters.domain.intent import match_intent, split_clauses
 from idle_chapters.domain.state import PlayerState
 from idle_chapters.domain.step_result import StepResult
 from idle_chapters.services.errors import Effect, ErrorKind, GameError, Recovery
@@ -48,7 +46,9 @@ class SessionService:
         )
 
         try:
-            result = self._engine.step(state, "enter", None, self._repo, seed=self._seed(session_id))
+            result = self._engine.step(
+                state, "enter", None, self._repo, seed=self._seed(session_id)
+            )
         except (SceneNotAvailable, InvalidLocation) as e:
             raise self._domain_error(e) from e
         except Exception as e:
@@ -62,7 +62,9 @@ class SessionService:
         state = self._load_state(session_id)
 
         try:
-            result = self._engine.step(state, "enter", None, self._repo, seed=self._seed(session_id))
+            result = self._engine.step(
+                state, "enter", None, self._repo, seed=self._seed(session_id)
+            )
         except (SceneNotAvailable, InvalidLocation) as e:
             raise self._domain_error(e) from e
         except Exception as e:
@@ -76,9 +78,19 @@ class SessionService:
         state = self._load_state(session_id)
 
         try:
-            result = self._engine.step(state, "choose option", action_id, self._repo, seed=self._seed(session_id))
-        except (ActionNotEligible, InsufficientInventory, InvalidLocation,
-                SceneNotAvailable) as e:
+            result = self._engine.step(
+                state,
+                "choose option",
+                action_id,
+                self._repo,
+                seed=self._seed(session_id),
+            )
+        except (
+            ActionNotEligible,
+            InsufficientInventory,
+            InvalidLocation,
+            SceneNotAvailable,
+        ) as e:
             raise self._domain_error(e) from e
         except Exception as e:
             raise self._engine_error(session_id, e) from e
@@ -91,7 +103,11 @@ class SessionService:
         current = self.resume(session_id)
         start_place = current.new_state.current_place_id
         keep = [c.get("label", "") for c in current.choices]
-        keep += [p for a in self._repo.actions_by_id.values() for p in a.get("intent_signature", {}).get("phrases", [])]
+        keep += [
+            p
+            for a in self._repo.actions_by_id.values()
+            for p in a.get("intent_signature", {}).get("phrases", [])
+        ]
 
         result = None
         for clause in split_clauses(text, keep):
@@ -127,7 +143,11 @@ class SessionService:
         pages = self._journal_store.list_pages(session_id)
         page = None
         if pages:
-            page = {k: v for k, v in pages[-1].items() if k not in ("session_id", "created_at")}
+            page = {
+                k: v
+                for k, v in pages[-1].items()
+                if k not in ("session_id", "created_at")
+            }
         # The last step rolled with the seed from before its page was written.
         seed = self._seed_at(session_id, len(pages) - 1) if pages else None
         try:
@@ -157,7 +177,9 @@ class SessionService:
 
     @staticmethod
     def _seed_at(session_id: str, step: int) -> int:
-        return int.from_bytes(hashlib.sha256(f"{session_id}:{step}".encode()).digest()[:8], "big")
+        return int.from_bytes(
+            hashlib.sha256(f"{session_id}:{step}".encode()).digest()[:8], "big"
+        )
 
     def _load_state(self, session_id: str) -> PlayerState:
         state = self._state_store.get_state(session_id)
@@ -176,7 +198,11 @@ class SessionService:
         return state
 
     def _persist(
-        self, session_id: str, result: StepResult, *, is_new_session: bool = False,
+        self,
+        session_id: str,
+        result: StepResult,
+        *,
+        is_new_session: bool = False,
     ) -> None:
         try:
             self._state_store.upsert_state(session_id, result.new_state)
@@ -184,13 +210,20 @@ class SessionService:
             if result.journal_page:
                 self._journal_store.append_page(session_id, result.journal_page)
 
-            self._event_store.append_event(session_id, {
-                "event_type": "step",
-                "data": {
-                    "scene_id": result.debug.get("selected_scene_id") if result.debug else None,
-                    "choice_id": result.debug.get("choice_id") if result.debug else None,
+            self._event_store.append_event(
+                session_id,
+                {
+                    "event_type": "step",
+                    "data": {
+                        "scene_id": result.debug.get("selected_scene_id")
+                        if result.debug
+                        else None,
+                        "choice_id": result.debug.get("choice_id")
+                        if result.debug
+                        else None,
+                    },
                 },
-            })
+            )
         except Exception as e:
             effect = Effect.NONE if is_new_session else Effect.PARTIAL
             means = (

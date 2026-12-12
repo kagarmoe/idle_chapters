@@ -1,4 +1,5 @@
 """Shared error helpers for API routers."""
+
 from __future__ import annotations
 
 from typing import NoReturn
@@ -94,7 +95,11 @@ ACTION_NOT_ELIGIBLE_RESPONSES = {
                             "effect": "none",
                             "recovery": "correctable",
                             "signal": "CAUTION",
-                            "context": {"action_id": "gather_herbs", "session_id": "abc123", "unmet": ["flags_set: visited_garden"]},
+                            "context": {
+                                "action_id": "gather_herbs",
+                                "session_id": "abc123",
+                                "unmet": ["flags_set: visited_garden"],
+                            },
                         },
                     },
                 },
@@ -113,7 +118,7 @@ INTENT_NO_MATCH_RESPONSES = {
                         "summary": "Player projection (Accept-Projection: player)",
                         "value": {
                             "type": "urn:idle-chapters:error:intent_no_match",
-                            "title": "Hmm, I'm not sure what you mean by \"fly away\". These are the things you could do here: Rest a bit longer, Wake in the cottage.",
+                            "title": 'Hmm, I\'m not sure what you mean by "fly away". These are the things you could do here: Rest a bit longer, Wake in the cottage.',
                             "status": 422,
                         },
                     },
@@ -128,7 +133,11 @@ INTENT_NO_MATCH_RESPONSES = {
                             "effect": "none",
                             "recovery": "correctable",
                             "signal": "CAUTION",
-                            "context": {"input": "fly away", "available_actions": "Rest a bit longer, Wake in the cottage", "session_id": "abc123"},
+                            "context": {
+                                "input": "fly away",
+                                "available_actions": "Rest a bit longer, Wake in the cottage",
+                                "session_id": "abc123",
+                            },
                         },
                     },
                 },

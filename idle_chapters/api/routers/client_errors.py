@@ -29,6 +29,13 @@ class ClientErrorReport(BaseModel):
     description="The web client reports its errors, handled or not, so they reach the logs. Nothing the player typed is sent.",
 )
 def report_client_error(report: ClientErrorReport, request: Request) -> Response:
-    log_error(report.level, "browser", kind=report.kind, message=report.message, path=report.path,
-              stack=report.stack, user_agent=request.headers.get("user-agent", "")[:300])
+    log_error(
+        report.level,
+        "browser",
+        kind=report.kind,
+        message=report.message,
+        path=report.path,
+        stack=report.stack,
+        user_agent=request.headers.get("user-agent", "")[:300],
+    )
     return Response(status_code=204)
