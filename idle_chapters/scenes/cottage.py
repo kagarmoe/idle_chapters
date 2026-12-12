@@ -6,14 +6,15 @@ from pathlib import Path
 
 from idle_chapters.content.repo import ContentRepo
 from idle_chapters.domain.intent import match_intent, normalize
-from idle_chapters.ui.errors import invalid_choice, print_error
-from idle_chapters.ui.text import PADDING, fill_width, print_block
 from idle_chapters.scenes.inventory import load_inventory, save_inventory
 from idle_chapters.scenes.welcome import save_player
-
+from idle_chapters.ui.errors import invalid_choice, print_error
+from idle_chapters.ui.text import PADDING, fill_width, print_block
 
 _here = Path(__file__).resolve()
-REPO_ROOT = next(p for p in _here.parents if (p / "assets").is_dir() and (p / "schemas").is_dir())
+REPO_ROOT = next(
+    p for p in _here.parents if (p / "assets").is_dir() and (p / "schemas").is_dir()
+)
 TEA_FILE = REPO_ROOT / "assets" / "tea.json"
 
 
@@ -140,7 +141,12 @@ def _ensure_journal_available(state):
 
 def _prepare_for_town(state, add_collectible):
     _ensure_journal_available(state)
-    extra_items = {"bag", "water_bottle", "water", "mirror",}
+    extra_items = {
+        "bag",
+        "water_bottle",
+        "water",
+        "mirror",
+    }
     new_items = extra_items.difference(state["inventory"])
     for item_id in new_items:
         if add_collectible(state["player"], item_id):
@@ -156,12 +162,14 @@ def _prepare_for_town(state, add_collectible):
     )
     save_player(state["player"])
 
+
 def _load_tea():
     for item_id in ("black_tea", "chamomile_flowers"):
         if item_id not in state["inventory"]:
             if add_collectible(player, item_id):
                 state["inventory"].add(item_id)
     return state["inventory"]
+
 
 def _load_tea_recipes():
     data = json.loads(TEA_FILE.read_text(encoding="utf-8"))
@@ -206,9 +214,7 @@ def _make_tea(inventory):
     recipes = _load_tea_recipes()
     recipes = _filter_recipes_by_inventory(recipes, inventory)
     if not recipes:
-        print_block(
-            "You warm a simple cup of tea and settle into its quiet comfort."
-        )
+        print_block("You warm a simple cup of tea and settle into its quiet comfort.")
         return
     _render_tea_recipe(recipes[0])
 
@@ -239,9 +245,7 @@ def _run_interaction(interaction, state, add_collectible):
         choices = []
         for choice in interaction.get("choices", []):
             choice_id = choice.get("choice_id")
-            if choice_id == "pick_up_journal" and state.get(
-                "journal_available"
-            ):
+            if choice_id == "pick_up_journal" and state.get("journal_available"):
                 continue
             choices.append(choice)
         if not choices:
@@ -257,7 +261,9 @@ def _run_interaction(interaction, state, add_collectible):
             )
             print(wrapped)
         while True:
-            selection = input(f"\nChoose an option (1-{len(choices)}), or say what you'd like to do: \n").strip()
+            selection = input(
+                f"\nChoose an option (1-{len(choices)}), or say what you'd like to do: \n"
+            ).strip()
             chosen = _pick(selection, choices)
             if chosen:
                 choice_id = chosen.get("choice_id")
@@ -297,9 +303,7 @@ def run_cottage(player, add_collectible):
     inventory = load_inventory(player_id) if player_id else set()
     if not inventory:
         inventory = set(player.get("state", {}).get("inventory", []))
-    journal_available = "journal" in player.get("state", {}).get(
-        "inventory", []
-    )
+    journal_available = "journal" in player.get("state", {}).get("inventory", [])
     state = {
         "player": player,
         "inventory": inventory,

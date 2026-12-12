@@ -1,7 +1,7 @@
 import pytest
 
 from idle_chapters.services import errors as errors_mod
-from idle_chapters.services.errors import GameError, ErrorKind, Effect, Recovery, Signal
+from idle_chapters.services.errors import Effect, ErrorKind, GameError, Recovery, Signal
 
 
 class TestGameErrorConstruction:
@@ -27,51 +27,63 @@ class TestGameErrorConstruction:
         assert isinstance(err, Exception)
 
     def test_http_status_mapping(self):
-        assert GameError(
-            kind=ErrorKind.SESSION_NOT_FOUND,
-            effect=Effect.NONE,
-            recovery=Recovery.TERMINAL,
-        ).http_status == 404
+        assert (
+            GameError(
+                kind=ErrorKind.SESSION_NOT_FOUND,
+                effect=Effect.NONE,
+                recovery=Recovery.TERMINAL,
+            ).http_status
+            == 404
+        )
 
-        assert GameError(
-            kind=ErrorKind.ENGINE_FAILURE,
-            effect=Effect.UNKNOWN,
-            recovery=Recovery.ESCALATE,
-        ).http_status == 500
+        assert (
+            GameError(
+                kind=ErrorKind.ENGINE_FAILURE,
+                effect=Effect.UNKNOWN,
+                recovery=Recovery.ESCALATE,
+            ).http_status
+            == 500
+        )
 
-        assert GameError(
-            kind=ErrorKind.PERSISTENCE_FAILURE,
-            effect=Effect.PARTIAL,
-            recovery=Recovery.RETRYABLE,
-        ).http_status == 503
+        assert (
+            GameError(
+                kind=ErrorKind.PERSISTENCE_FAILURE,
+                effect=Effect.PARTIAL,
+                recovery=Recovery.RETRYABLE,
+            ).http_status
+            == 503
+        )
 
 
 class TestSignalDerivation:
     """Exhaustive signal derivation per design doc Z535 mapping table."""
 
-    @pytest.mark.parametrize("effect,recovery,expected", [
-        # unknown -> always DANGER (state indeterminate)
-        (Effect.UNKNOWN, Recovery.ESCALATE, Signal.DANGER),
-        (Effect.UNKNOWN, Recovery.RETRYABLE, Signal.DANGER),
-        (Effect.UNKNOWN, Recovery.CORRECTABLE, Signal.DANGER),
-        (Effect.UNKNOWN, Recovery.TERMINAL, Signal.DANGER),
-        # partial + escalate -> DANGER (diverged, manual intervention)
-        (Effect.PARTIAL, Recovery.ESCALATE, Signal.DANGER),
-        # partial + other -> WARNING (diverged but recoverable)
-        (Effect.PARTIAL, Recovery.RETRYABLE, Signal.WARNING),
-        (Effect.PARTIAL, Recovery.CORRECTABLE, Signal.WARNING),
-        (Effect.PARTIAL, Recovery.TERMINAL, Signal.WARNING),
-        # applied (future use: mutation succeeded, downstream issue)
-        (Effect.APPLIED, Recovery.ESCALATE, Signal.WARNING),
-        (Effect.APPLIED, Recovery.RETRYABLE, Signal.CAUTION),
-        (Effect.APPLIED, Recovery.CORRECTABLE, Signal.CAUTION),
-        (Effect.APPLIED, Recovery.TERMINAL, Signal.NOTICE),
-        # none -> CAUTION or NOTICE
-        (Effect.NONE, Recovery.ESCALATE, Signal.CAUTION),
-        (Effect.NONE, Recovery.RETRYABLE, Signal.CAUTION),
-        (Effect.NONE, Recovery.CORRECTABLE, Signal.CAUTION),
-        (Effect.NONE, Recovery.TERMINAL, Signal.NOTICE),
-    ])
+    @pytest.mark.parametrize(
+        "effect,recovery,expected",
+        [
+            # unknown -> always DANGER (state indeterminate)
+            (Effect.UNKNOWN, Recovery.ESCALATE, Signal.DANGER),
+            (Effect.UNKNOWN, Recovery.RETRYABLE, Signal.DANGER),
+            (Effect.UNKNOWN, Recovery.CORRECTABLE, Signal.DANGER),
+            (Effect.UNKNOWN, Recovery.TERMINAL, Signal.DANGER),
+            # partial + escalate -> DANGER (diverged, manual intervention)
+            (Effect.PARTIAL, Recovery.ESCALATE, Signal.DANGER),
+            # partial + other -> WARNING (diverged but recoverable)
+            (Effect.PARTIAL, Recovery.RETRYABLE, Signal.WARNING),
+            (Effect.PARTIAL, Recovery.CORRECTABLE, Signal.WARNING),
+            (Effect.PARTIAL, Recovery.TERMINAL, Signal.WARNING),
+            # applied (future use: mutation succeeded, downstream issue)
+            (Effect.APPLIED, Recovery.ESCALATE, Signal.WARNING),
+            (Effect.APPLIED, Recovery.RETRYABLE, Signal.CAUTION),
+            (Effect.APPLIED, Recovery.CORRECTABLE, Signal.CAUTION),
+            (Effect.APPLIED, Recovery.TERMINAL, Signal.NOTICE),
+            # none -> CAUTION or NOTICE
+            (Effect.NONE, Recovery.ESCALATE, Signal.CAUTION),
+            (Effect.NONE, Recovery.RETRYABLE, Signal.CAUTION),
+            (Effect.NONE, Recovery.CORRECTABLE, Signal.CAUTION),
+            (Effect.NONE, Recovery.TERMINAL, Signal.NOTICE),
+        ],
+    )
     def test_signal_derivation(self, effect, recovery, expected):
         # kind is irrelevant to signal derivation; ENGINE_FAILURE is an arbitrary placeholder
         err = GameError(kind=ErrorKind.ENGINE_FAILURE, effect=effect, recovery=recovery)
@@ -144,7 +156,10 @@ class TestPlayerMessage:
             kind=ErrorKind.INTENT_NO_MATCH,
             effect=Effect.NONE,
             recovery=Recovery.CORRECTABLE,
-            context={"input": "dance", "available_actions": "make tea, sit by the fire"},
+            context={
+                "input": "dance",
+                "available_actions": "make tea, sit by the fire",
+            },
         )
         assert err.player_message == (
             'Hmm, I\'m not sure what you mean by "dance". '
@@ -158,7 +173,10 @@ class TestPlayerMessage:
             recovery=Recovery.CORRECTABLE,
             context={},
         )
-        assert err.player_message == "I didn't quite catch that. What would you like to do?"
+        assert (
+            err.player_message
+            == "I didn't quite catch that. What would you like to do?"
+        )
 
     def test_project_player_title_equals_player_message(self):
         err = GameError(
@@ -170,7 +188,7 @@ class TestPlayerMessage:
 
     def test_no_template_entry_uses_default_fallback(self, monkeypatch):
         # _load_templates is lru_cache'd, so patch the function itself.
-        monkeypatch.setattr(errors_mod, "_load_templates", lambda: {})
+        monkeypatch.setattr(errors_mod, "_load_templates", dict)
         err = GameError(
             kind=ErrorKind.INTENT_NO_MATCH,
             effect=Effect.NONE,

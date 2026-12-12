@@ -8,10 +8,16 @@ from idle_chapters.domain.state import PlayerState
 
 
 def _state(place: str, **overrides) -> PlayerState:
-    return PlayerState(**{
-        "session_id": "s", "current_place_id": place, "inventory": {}, "flags": set(),
-        "visit_counts": {place: 1}, **overrides,
-    })
+    return PlayerState(
+        **{
+            "session_id": "s",
+            "current_place_id": place,
+            "inventory": {},
+            "flags": set(),
+            "visit_counts": {place: 1},
+            **overrides,
+        }
+    )
 
 
 def _interaction(interaction_id: str, kind: str = "spoken", **conditions) -> dict:
@@ -27,17 +33,24 @@ def _interaction(interaction_id: str, kind: str = "spoken", **conditions) -> dic
 
 def _repo(*interactions: dict) -> SimpleNamespace:
     return SimpleNamespace(
-        npcs_by_id={"npc_ana": {
-            "npc_id": "npc_ana", "display_name": "Ana", "npc_kind": "human",
-            "home_location_id": "porch", "spawn_rules": {"presence": "always"},
-        }},
+        npcs_by_id={
+            "npc_ana": {
+                "npc_id": "npc_ana",
+                "display_name": "Ana",
+                "npc_kind": "human",
+                "home_location_id": "porch",
+                "spawn_rules": {"presence": "always"},
+            }
+        },
         interactions_by_id={i["interaction_id"]: i for i in interactions},
         places_by_id={"porch": {"place_id": "porch", "zone_id": "town"}},
     )
 
 
 def test_a_meeting_is_told_counted_and_never_moves_you() -> None:
-    state, interaction_id, line = meet(_state("porch"), _repo(_interaction("hello")), seed=1)
+    state, interaction_id, line = meet(
+        _state("porch"), _repo(_interaction("hello")), seed=1
+    )
 
     assert (interaction_id, line) == ("hello", "“hello,” says Ana.")
     assert state.seen_interactions == {"hello": 1}
@@ -66,7 +79,9 @@ def test_time_of_day_and_cooldowns_decide_what_can_be_said() -> None:
 def test_some_things_are_said_only_once_a_place_is_familiar() -> None:
     repo = _repo(_interaction("familiar", affinity_min=1))
     assert meet(_state("porch"), repo, seed=1)[1] is None
-    assert meet(_state("porch", visit_counts={"porch": 2}), repo, seed=1)[1] == "familiar"
+    assert (
+        meet(_state("porch", visit_counts={"porch": 2}), repo, seed=1)[1] == "familiar"
+    )
 
 
 def test_lingering_in_a_procedural_place_is_not_arriving() -> None:
@@ -75,7 +90,9 @@ def test_lingering_in_a_procedural_place_is_not_arriving() -> None:
     repo, engine = ContentRepo(), Engine()
     entered = engine.step(_state("forest_trail"), "enter", None, repo, seed=3)
     assert entered.debug["interaction_id"]
-    lingered = engine.step(entered.new_state, "choose option", "pause_and_breathe", repo, seed=4)
+    lingered = engine.step(
+        entered.new_state, "choose option", "pause_and_breathe", repo, seed=4
+    )
     assert lingered.debug["interaction_id"] is None
     assert lingered.new_state.seen_interactions == entered.new_state.seen_interactions
 
@@ -84,7 +101,10 @@ def test_the_bakery_has_elin_and_moss_and_one_of_them_says_something() -> None:
     repo = ContentRepo()
     bakery = _state("town_bakery")
 
-    assert {n["display_name"] for n in present_npcs(bakery, repo)} >= {"Elin the Baker", "Moss"}
+    assert {n["display_name"] for n in present_npcs(bakery, repo)} >= {
+        "Elin the Baker",
+        "Moss",
+    }
     for seed in range(8):
         _, interaction_id, line = meet(bakery, repo, seed=seed)
         assert interaction_id and line

@@ -8,10 +8,16 @@ from idle_chapters.domain.tea import pick_recipe
 
 
 def _cottage(**overrides) -> PlayerState:
-    return PlayerState(**{
-        "session_id": "s", "current_place_id": "cottage_home", "inventory": {}, "flags": set(),
-        "visit_counts": {"cottage_home": 1}, **overrides,
-    })
+    return PlayerState(
+        **{
+            "session_id": "s",
+            "current_place_id": "cottage_home",
+            "inventory": {},
+            "flags": set(),
+            "visit_counts": {"cottage_home": 1},
+            **overrides,
+        }
+    )
 
 
 def test_making_tea_brews_a_recipe_and_spends_nothing() -> None:
@@ -25,12 +31,19 @@ def test_making_tea_brews_a_recipe_and_spends_nothing() -> None:
     assert first.journal_page["body"] == again.journal_page["body"]
     assert recipe["display_name"] in first.journal_page["body"]
     assert recipe["sensory_prompt"] in first.journal_page["body"]
-    assert first.journal_page["ingredients"] == [i["ingredient_ref"] for i in recipe["ingredients"]]
+    assert first.journal_page["ingredients"] == [
+        i["ingredient_ref"] for i in recipe["ingredients"]
+    ]
     # Bountiful: honey is still there, and the kettle's gifts are added, never taken.
     assert first.new_state.inventory["honey"] == 1
 
-    looked = engine.step(entered.new_state, "choose option", "look_around", repo, seed=7)
-    assert not any(r["display_name"] in looked.journal_page["body"] for r in repo.tea_by_id.values())
+    looked = engine.step(
+        entered.new_state, "choose option", "look_around", repo, seed=7
+    )
+    assert not any(
+        r["display_name"] in looked.journal_page["body"]
+        for r in repo.tea_by_id.values()
+    )
 
 
 def test_the_recipe_suits_the_hour_and_what_is_in_the_cupboard() -> None:
@@ -39,7 +52,9 @@ def test_the_recipe_suits_the_hour_and_what_is_in_the_cupboard() -> None:
     for seed in range(6):
         morning = pick_recipe(_cottage(inventory=holding), repo, seed=seed)
         assert morning["recipe_id"] == "black_tea_simple"
-        evening = pick_recipe(_cottage(inventory=holding, time_tick=4 * TICKS_PER_PHASE), repo, seed=seed)
+        evening = pick_recipe(
+            _cottage(inventory=holding, time_tick=4 * TICKS_PER_PHASE), repo, seed=seed
+        )
         assert evening["recipe_id"] in {"chamomile_simple", "meadow_calm"}
     # Nothing fits the hour and nothing is held: any recipe will do.
     assert pick_recipe(replace(_cottage(), time_tick=TICKS_PER_PHASE), repo, seed=0)

@@ -131,9 +131,7 @@ class ActionNotEligible(Exception):
         self.action_id = action_id
         self.session_id = session_id
         self.unmet_conditions = unmet_conditions or []
-        super().__init__(
-            f"Action {action_id} not eligible for session {session_id}"
-        )
+        super().__init__(f"Action {action_id} not eligible for session {session_id}")
 
 
 class IntentNoMatch(Exception):
@@ -152,9 +150,7 @@ class InsufficientInventory(Exception):
         self.item_id = item_id
         self.required = required
         self.available = available
-        super().__init__(
-            f"Insufficient {item_id}: need {required}, have {available}"
-        )
+        super().__init__(f"Insufficient {item_id}: need {required}, have {available}")
 
 
 class InvalidLocation(Exception):
@@ -221,51 +217,63 @@ class TestGameErrorConstruction:
         assert isinstance(err, Exception)
 
     def test_http_status_mapping(self):
-        assert GameError(
-            kind=ErrorKind.SESSION_NOT_FOUND,
-            effect=Effect.NONE,
-            recovery=Recovery.TERMINAL,
-        ).http_status == 404
+        assert (
+            GameError(
+                kind=ErrorKind.SESSION_NOT_FOUND,
+                effect=Effect.NONE,
+                recovery=Recovery.TERMINAL,
+            ).http_status
+            == 404
+        )
 
-        assert GameError(
-            kind=ErrorKind.ENGINE_FAILURE,
-            effect=Effect.UNKNOWN,
-            recovery=Recovery.ESCALATE,
-        ).http_status == 500
+        assert (
+            GameError(
+                kind=ErrorKind.ENGINE_FAILURE,
+                effect=Effect.UNKNOWN,
+                recovery=Recovery.ESCALATE,
+            ).http_status
+            == 500
+        )
 
-        assert GameError(
-            kind=ErrorKind.PERSISTENCE_FAILURE,
-            effect=Effect.PARTIAL,
-            recovery=Recovery.RETRYABLE,
-        ).http_status == 503
+        assert (
+            GameError(
+                kind=ErrorKind.PERSISTENCE_FAILURE,
+                effect=Effect.PARTIAL,
+                recovery=Recovery.RETRYABLE,
+            ).http_status
+            == 503
+        )
 
 
 class TestSignalDerivation:
     """Exhaustive signal derivation per design doc Z535 mapping table."""
 
-    @pytest.mark.parametrize("effect,recovery,expected", [
-        # unknown -> always DANGER (state indeterminate)
-        (Effect.UNKNOWN, Recovery.ESCALATE, Signal.DANGER),
-        (Effect.UNKNOWN, Recovery.RETRYABLE, Signal.DANGER),
-        (Effect.UNKNOWN, Recovery.CORRECTABLE, Signal.DANGER),
-        (Effect.UNKNOWN, Recovery.TERMINAL, Signal.DANGER),
-        # partial + escalate -> DANGER (diverged, manual intervention)
-        (Effect.PARTIAL, Recovery.ESCALATE, Signal.DANGER),
-        # partial + other -> WARNING (diverged but recoverable)
-        (Effect.PARTIAL, Recovery.RETRYABLE, Signal.WARNING),
-        (Effect.PARTIAL, Recovery.CORRECTABLE, Signal.WARNING),
-        (Effect.PARTIAL, Recovery.TERMINAL, Signal.WARNING),
-        # applied (future use: mutation succeeded, downstream issue)
-        (Effect.APPLIED, Recovery.ESCALATE, Signal.WARNING),
-        (Effect.APPLIED, Recovery.RETRYABLE, Signal.CAUTION),
-        (Effect.APPLIED, Recovery.CORRECTABLE, Signal.CAUTION),
-        (Effect.APPLIED, Recovery.TERMINAL, Signal.NOTICE),
-        # none -> CAUTION or NOTICE
-        (Effect.NONE, Recovery.ESCALATE, Signal.CAUTION),
-        (Effect.NONE, Recovery.RETRYABLE, Signal.CAUTION),
-        (Effect.NONE, Recovery.CORRECTABLE, Signal.CAUTION),
-        (Effect.NONE, Recovery.TERMINAL, Signal.NOTICE),
-    ])
+    @pytest.mark.parametrize(
+        "effect,recovery,expected",
+        [
+            # unknown -> always DANGER (state indeterminate)
+            (Effect.UNKNOWN, Recovery.ESCALATE, Signal.DANGER),
+            (Effect.UNKNOWN, Recovery.RETRYABLE, Signal.DANGER),
+            (Effect.UNKNOWN, Recovery.CORRECTABLE, Signal.DANGER),
+            (Effect.UNKNOWN, Recovery.TERMINAL, Signal.DANGER),
+            # partial + escalate -> DANGER (diverged, manual intervention)
+            (Effect.PARTIAL, Recovery.ESCALATE, Signal.DANGER),
+            # partial + other -> WARNING (diverged but recoverable)
+            (Effect.PARTIAL, Recovery.RETRYABLE, Signal.WARNING),
+            (Effect.PARTIAL, Recovery.CORRECTABLE, Signal.WARNING),
+            (Effect.PARTIAL, Recovery.TERMINAL, Signal.WARNING),
+            # applied (future use: mutation succeeded, downstream issue)
+            (Effect.APPLIED, Recovery.ESCALATE, Signal.WARNING),
+            (Effect.APPLIED, Recovery.RETRYABLE, Signal.CAUTION),
+            (Effect.APPLIED, Recovery.CORRECTABLE, Signal.CAUTION),
+            (Effect.APPLIED, Recovery.TERMINAL, Signal.NOTICE),
+            # none -> CAUTION or NOTICE
+            (Effect.NONE, Recovery.ESCALATE, Signal.CAUTION),
+            (Effect.NONE, Recovery.RETRYABLE, Signal.CAUTION),
+            (Effect.NONE, Recovery.CORRECTABLE, Signal.CAUTION),
+            (Effect.NONE, Recovery.TERMINAL, Signal.NOTICE),
+        ],
+    )
     def test_signal_derivation(self, effect, recovery, expected):
         # kind is irrelevant to signal derivation; ENGINE_FAILURE is an arbitrary placeholder
         err = GameError(kind=ErrorKind.ENGINE_FAILURE, effect=effect, recovery=recovery)
@@ -390,6 +398,7 @@ class Recovery(StrEnum):
 
 class Signal(StrEnum):
     """ANSI Z535 signal word hierarchy, adapted for software state severity."""
+
     DANGER = "DANGER"
     WARNING = "WARNING"
     CAUTION = "CAUTION"
@@ -605,10 +614,30 @@ def test_every_template_has_required_keys(templates):
 # scarcity, shortage, blame, fault, risk, deadline, rush
 
 DISALLOWED_WORDS = [
-    "fear", "threat", "danger", "urgent", "must", "fail",
-    "lose", "lost", "lack", "scarcity", "shortage", "blame",
-    "fault", "risk", "deadline", "rush", "destroyed", "broken",
-    "terrible", "horrible", "wrong", "error", "crash", "panic",
+    "fear",
+    "threat",
+    "danger",
+    "urgent",
+    "must",
+    "fail",
+    "lose",
+    "lost",
+    "lack",
+    "scarcity",
+    "shortage",
+    "blame",
+    "fault",
+    "risk",
+    "deadline",
+    "rush",
+    "destroyed",
+    "broken",
+    "terrible",
+    "horrible",
+    "wrong",
+    "error",
+    "crash",
+    "panic",
 ]
 
 
@@ -759,19 +788,19 @@ from idle_chapters.domain.errors import InsufficientInventory
 Replace line 22-24:
 
 ```python
-        if current < qty:
-            raise ValueError(
-                f"Cannot remove {qty} of '{item}': only {current} in inventory"
-            )
+if current < qty:
+    raise ValueError(f"Cannot remove {qty} of '{item}': only {current} in inventory")
 ```
 
 with:
 
 ```python
-        if current < qty:
-            raise InsufficientInventory(
-                item_id=item, required=qty, available=current,
-            )
+if current < qty:
+    raise InsufficientInventory(
+        item_id=item,
+        required=qty,
+        available=current,
+    )
 ```
 
 **Step 4: Run test to verify it passes**
@@ -796,7 +825,9 @@ Replace line 33:
 with:
 
 ```python
-            raise ValueError(f"Unknown command: {command}")  # keep as ValueError — not a domain error
+raise ValueError(
+    f"Unknown command: {command}"
+)  # keep as ValueError — not a domain error
 ```
 
 No change here — `Unknown command` is a programming error, not a domain error. The engine's `ValueError` for unknown commands stays as-is.
@@ -1000,7 +1031,10 @@ def test_persistence_failure_maps_to_partial_effect():
     )
     engine = MagicMock()
     engine.step.return_value = MagicMock(
-        journal_page=None, new_state=state, debug={}, choices=[],
+        journal_page=None,
+        new_state=state,
+        debug={},
+        choices=[],
     )
     service = _make_service(state=state, engine=engine)
     service._state_store.upsert_state.side_effect = Exception("DB down")
@@ -1098,8 +1132,12 @@ class SessionService:
 
         try:
             result = self._engine.step(state, "choose option", action_id, self._repo)
-        except (ActionNotEligible, InsufficientInventory, InvalidLocation,
-                SceneNotAvailable) as e:
+        except (
+            ActionNotEligible,
+            InsufficientInventory,
+            InvalidLocation,
+            SceneNotAvailable,
+        ) as e:
             raise self._domain_error(e) from e
         except Exception as e:
             raise self._engine_error(session_id, e) from e
@@ -1138,8 +1176,12 @@ class SessionService:
 
         try:
             result = self._engine.step(state, "choose option", matched_id, self._repo)
-        except (ActionNotEligible, InsufficientInventory, InvalidLocation,
-                SceneNotAvailable) as e:
+        except (
+            ActionNotEligible,
+            InsufficientInventory,
+            InvalidLocation,
+            SceneNotAvailable,
+        ) as e:
             raise self._domain_error(e) from e
         except Exception as e:
             raise self._engine_error(session_id, e) from e
@@ -1170,7 +1212,11 @@ class SessionService:
         return state
 
     def _persist(
-        self, session_id: str, result: StepResult, *, is_new_session: bool = False,
+        self,
+        session_id: str,
+        result: StepResult,
+        *,
+        is_new_session: bool = False,
     ) -> None:
         try:
             self._state_store.upsert_state(session_id, result.new_state)
@@ -1178,13 +1224,20 @@ class SessionService:
             if result.journal_page:
                 self._journal_store.append_page(session_id, result.journal_page)
 
-            self._event_store.append_event(session_id, {
-                "event_type": "step",
-                "data": {
-                    "scene_id": result.debug.get("selected_scene_id") if result.debug else None,
-                    "choice_id": result.debug.get("choice_id") if result.debug else None,
+            self._event_store.append_event(
+                session_id,
+                {
+                    "event_type": "step",
+                    "data": {
+                        "scene_id": result.debug.get("selected_scene_id")
+                        if result.debug
+                        else None,
+                        "choice_id": result.debug.get("choice_id")
+                        if result.debug
+                        else None,
+                    },
                 },
-            })
+            )
         except Exception as e:
             # For new sessions, no prior state exists to diverge from.
             # For existing sessions, state was computed but not saved.
@@ -1404,6 +1457,7 @@ Add to `idle_chapters/api/models.py` (RFC 9457 response models):
 ```python
 class ProblemDetailPlayer(BaseModel):
     """Minimal RFC 9457 response for player projection."""
+
     type: str
     title: str
     status: int
@@ -1411,6 +1465,7 @@ class ProblemDetailPlayer(BaseModel):
 
 class ProblemDetailDeveloper(BaseModel):
     """Full RFC 9457 response with Z535 extensions for developer projection."""
+
     type: str
     title: str
     status: int

@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 
 from idle_chapters.content.schema_utils import load_validator

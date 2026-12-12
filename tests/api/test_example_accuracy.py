@@ -15,12 +15,11 @@ import os
 import pytest
 from fastapi.testclient import TestClient
 
-from idle_chapters.api.server import create_app
 from idle_chapters.api.models import (
+    PlayerResponse,
     SessionCreateResponse,
     SessionGetResponse,
     StepResponse,
-    PlayerResponse,
 )
 from idle_chapters.api.routers.error_helpers import (
     ACTION_NOT_ELIGIBLE_RESPONSES,
@@ -29,6 +28,7 @@ from idle_chapters.api.routers.error_helpers import (
     PLAYER_NOT_FOUND_RESPONSES,
     SESSION_NOT_FOUND_RESPONSES,
 )
+from idle_chapters.api.server import create_app
 
 
 def _mongo_available() -> bool:
@@ -53,14 +53,20 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-def _example_keys(responses_dict: dict, status_code: int, example_name: str) -> set[str]:
+def _example_keys(
+    responses_dict: dict, status_code: int, example_name: str
+) -> set[str]:
     """Extract the keys from a named example in a responses dict."""
     return set(
-        responses_dict[status_code]["content"]["application/json"]["examples"][example_name]["value"].keys()
+        responses_dict[status_code]["content"]["application/json"]["examples"][
+            example_name
+        ]["value"].keys()
     )
 
 
-def _compare_shape(label: str, actual, example, errors: list[str], path: str = "") -> None:
+def _compare_shape(
+    label: str, actual, example, errors: list[str], path: str = ""
+) -> None:
     """Recursively compare the shape (keys and value types) of actual vs example."""
     # An empty example dict documents a free-form map (inventory, seen_interactions): any keys.
     if isinstance(example, dict) and isinstance(actual, dict) and example:
@@ -71,7 +77,9 @@ def _compare_shape(label: str, actual, example, errors: list[str], path: str = "
         if extra:
             errors.append(f"{label}{path}: response has fields not in example: {extra}")
         if missing:
-            errors.append(f"{label}{path}: example has fields not in response: {missing}")
+            errors.append(
+                f"{label}{path}: example has fields not in response: {missing}"
+            )
         for key in actual_keys & example_keys:
             _compare_shape(label, actual[key], example[key], errors, f"{path}.{key}")
     elif isinstance(example, list) and isinstance(actual, list):
@@ -96,8 +104,12 @@ def client():
 @pytest.fixture(scope="module")
 def openapi_examples():
     return {
-        "SessionCreateResponse": SessionCreateResponse.model_config["json_schema_extra"]["example"],
-        "SessionGetResponse": SessionGetResponse.model_config["json_schema_extra"]["example"],
+        "SessionCreateResponse": SessionCreateResponse.model_config[
+            "json_schema_extra"
+        ]["example"],
+        "SessionGetResponse": SessionGetResponse.model_config["json_schema_extra"][
+            "example"
+        ],
         "StepResponse": StepResponse.model_config["json_schema_extra"]["example"],
         "PlayerResponse": PlayerResponse.model_config["json_schema_extra"]["example"],
     }
@@ -112,7 +124,9 @@ def session_id(client):
 
 @pytest.fixture(scope="module")
 def player_id(client):
-    resp = client.post("/v1/players", json={"display_name": "Test", "pronouns_key": "they/them"})
+    resp = client.post(
+        "/v1/players", json={"display_name": "Test", "pronouns_key": "they/them"}
+    )
     assert resp.status_code == 200
     return resp.json()["player_id"]
 
@@ -127,14 +141,24 @@ class TestSuccessExamples:
         resp = client.post("/v1/sessions", json={"place_id": "cottage_home"})
         assert resp.status_code == 200
         errs: list[str] = []
-        _compare_shape("SessionCreateResponse", resp.json(), openapi_examples["SessionCreateResponse"], errs)
+        _compare_shape(
+            "SessionCreateResponse",
+            resp.json(),
+            openapi_examples["SessionCreateResponse"],
+            errs,
+        )
         assert errs == [], "\n".join(errs)
 
     def test_get_session_fields(self, client, session_id, openapi_examples):
         resp = client.get(f"/v1/sessions/{session_id}")
         assert resp.status_code == 200
         errs: list[str] = []
-        _compare_shape("SessionGetResponse", resp.json(), openapi_examples["SessionGetResponse"], errs)
+        _compare_shape(
+            "SessionGetResponse",
+            resp.json(),
+            openapi_examples["SessionGetResponse"],
+            errs,
+        )
         assert errs == [], "\n".join(errs)
 
     def test_get_session_state_fields(self, client, session_id, openapi_examples):
@@ -153,21 +177,27 @@ class TestSuccessExamples:
         resp = client.post(f"/v1/sessions/{session_id}/enter")
         assert resp.status_code == 200
         errs: list[str] = []
-        _compare_shape("StepResponse", resp.json(), openapi_examples["StepResponse"], errs)
+        _compare_shape(
+            "StepResponse", resp.json(), openapi_examples["StepResponse"], errs
+        )
         assert errs == [], "\n".join(errs)
 
     def test_create_player_fields(self, client, openapi_examples):
         resp = client.post("/v1/players", json={"display_name": "FieldTest"})
         assert resp.status_code == 200
         errs: list[str] = []
-        _compare_shape("PlayerResponse", resp.json(), openapi_examples["PlayerResponse"], errs)
+        _compare_shape(
+            "PlayerResponse", resp.json(), openapi_examples["PlayerResponse"], errs
+        )
         assert errs == [], "\n".join(errs)
 
     def test_get_player_fields(self, client, player_id, openapi_examples):
         resp = client.get(f"/v1/players/{player_id}")
         assert resp.status_code == 200
         errs: list[str] = []
-        _compare_shape("PlayerResponse", resp.json(), openapi_examples["PlayerResponse"], errs)
+        _compare_shape(
+            "PlayerResponse", resp.json(), openapi_examples["PlayerResponse"], errs
+        )
         assert errs == [], "\n".join(errs)
 
 
@@ -272,6 +302,8 @@ class TestErrorExamplesDeveloperProjection:
         assert resp.status_code == 404
         actual = set(resp.json().keys())
         expected = _example_keys(
-            JOURNAL_PAGE_404_RESPONSES, 404, "journal_page_not_found_developer",
+            JOURNAL_PAGE_404_RESPONSES,
+            404,
+            "journal_page_not_found_developer",
         )
         assert actual == expected

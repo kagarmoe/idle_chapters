@@ -6,9 +6,6 @@ import pytest
 from idle_chapters.domain.engine import Engine
 from idle_chapters.domain.errors import (
     ActionNotEligible,
-    InsufficientInventory,
-    IntentNoMatch,
-    SessionNotFound,
 )
 from idle_chapters.domain.state import PlayerState
 from idle_chapters.services.errors import Effect, ErrorKind, GameError, Recovery
@@ -104,7 +101,10 @@ def test_persistence_failure_maps_to_partial_effect():
     )
     engine = MagicMock()
     engine.step.return_value = MagicMock(
-        journal_page=None, new_state=state, debug={}, choices=[],
+        journal_page=None,
+        new_state=state,
+        debug={},
+        choices=[],
     )
     service = _make_service(state=state, engine=engine)
     service._state_store.upsert_state.side_effect = Exception("DB down")

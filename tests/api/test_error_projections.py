@@ -29,7 +29,9 @@ def _make_test_app():
 
     # Minimal stub repo / stores
     repo = SimpleNamespace(
-        places_by_id={"cottage_home": {"place_id": "cottage_home", "zone_id": "cottage"}},
+        places_by_id={
+            "cottage_home": {"place_id": "cottage_home", "zone_id": "cottage"}
+        },
         scenes_by_place_id={},
         scenes_by_id={},
         actions_by_id={},
@@ -43,20 +45,24 @@ def _make_test_app():
     class StubStateStore:
         def get_state(self, session_id):
             return None
+
         def upsert_state(self, session_id, state):
             pass
 
     class StubJournalStore:
         def list_pages(self, session_id):
             return []
+
         def get_page(self, session_id, page_id):
             return None
+
         def append_page(self, session_id, page):
             pass
 
     class StubEventStore:
         def append_event(self, session_id, event):
             pass
+
         def list_events(self, session_id):
             return []
 

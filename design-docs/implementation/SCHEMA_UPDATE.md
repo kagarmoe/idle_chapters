@@ -141,9 +141,7 @@ New or existing content becomes eligible based on:
 
 ``` python
 when: ALL(
-  LOCATION_IS("town"),
-  FLAG_SET("all_portals_opened"),
-  NOT_SEEN("town_new_letter_01")
+    LOCATION_IS("town"), FLAG_SET("all_portals_opened"), NOT_SEEN("town_new_letter_01")
 )
 ```
 

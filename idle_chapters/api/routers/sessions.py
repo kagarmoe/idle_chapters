@@ -5,12 +5,6 @@ from typing import NoReturn
 from fastapi import APIRouter, Depends
 
 from idle_chapters.api.deps import get_session_service
-from idle_chapters.api.routers.error_helpers import (
-    SESSION_NOT_FOUND_RESPONSES,
-    ACTION_NOT_ELIGIBLE_RESPONSES,
-    INTENT_NO_MATCH_RESPONSES,
-    JOURNAL_PAGE_404_RESPONSES,
-)
 from idle_chapters.api.models import (
     ActionRequest,
     IntentRequest,
@@ -20,6 +14,12 @@ from idle_chapters.api.models import (
     StepResponse,
     ViewAction,
     ViewModel,
+)
+from idle_chapters.api.routers.error_helpers import (
+    ACTION_NOT_ELIGIBLE_RESPONSES,
+    INTENT_NO_MATCH_RESPONSES,
+    JOURNAL_PAGE_404_RESPONSES,
+    SESSION_NOT_FOUND_RESPONSES,
 )
 from idle_chapters.domain.step_result import StepResult
 from idle_chapters.services.errors import Effect, ErrorKind, GameError, Recovery

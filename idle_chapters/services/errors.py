@@ -51,6 +51,7 @@ class Recovery(StrEnum):
 
 class Signal(StrEnum):
     """ANSI Z535 signal word hierarchy, adapted for software state severity."""
+
     DANGER = "DANGER"
     WARNING = "WARNING"
     CAUTION = "CAUTION"

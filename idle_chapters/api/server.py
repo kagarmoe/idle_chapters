@@ -47,16 +47,33 @@ def create_app() -> FastAPI:
     @app.exception_handler(GameError)
     async def handle_game_error(request: Request, exc: GameError) -> JSONResponse:
         # The title, not the detail: details can carry ids.
-        log_error("error" if exc.http_status >= 500 else "warning", "api", kind=exc.kind.value,
-                  status=exc.http_status, method=request.method, path=route_of(request), message=exc.title)
+        log_error(
+            "error" if exc.http_status >= 500 else "warning",
+            "api",
+            kind=exc.kind.value,
+            status=exc.http_status,
+            method=request.method,
+            path=route_of(request),
+            message=exc.title,
+        )
         return problem(request, exc)
 
     @app.exception_handler(Exception)
     async def handle_unexpected(request: Request, exc: Exception) -> JSONResponse:
-        log_error("error", "api", kind=type(exc).__name__, status=500, method=request.method,
-                  path=route_of(request), message=str(exc)[:500],
-                  stack="".join(traceback.format_exception(exc))[-4000:])
-        return problem(request, GameError(ErrorKind.ENGINE_FAILURE, Effect.UNKNOWN, Recovery.RETRYABLE))
+        log_error(
+            "error",
+            "api",
+            kind=type(exc).__name__,
+            status=500,
+            method=request.method,
+            path=route_of(request),
+            message=str(exc)[:500],
+            stack="".join(traceback.format_exception(exc))[-4000:],
+        )
+        return problem(
+            request,
+            GameError(ErrorKind.ENGINE_FAILURE, Effect.UNKNOWN, Recovery.RETRYABLE),
+        )
 
     @app.on_event("startup")
     def export_openapi():

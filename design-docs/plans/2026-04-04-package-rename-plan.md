@@ -57,6 +57,7 @@ server = create_app()
 ```python
 # idle_chapters/__main__.py
 """Entry point for python -m idle_chapters."""
+
 from idle_chapters.main import main
 
 main()

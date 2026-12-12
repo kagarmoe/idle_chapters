@@ -17,10 +17,13 @@ from idle_chapters.content.schema_utils import load_validator
 from idle_chapters.services.errors import Effect, ErrorKind, GameError, Recovery
 from idle_chapters.ui.errors import invalid_choice, is_verbose, print_error
 from idle_chapters.ui.text import print_block
+
 PLAYER_FILE = "assets/player.json"
 PLAYERS_FILE = "assets/players.json"
 _here = Path(__file__).resolve()
-_repo_root = next(p for p in _here.parents if (p / "assets").is_dir() and (p / "schemas").is_dir())
+_repo_root = next(
+    p for p in _here.parents if (p / "assets").is_dir() and (p / "schemas").is_dir()
+)
 PLAYER_SCHEMA = _repo_root / "schemas" / "players.schema.json"
 
 
@@ -29,38 +32,44 @@ def save_player(player_data):
     try:
         with open(PLAYER_FILE, "w", encoding="utf-8") as f:
             json.dump(player_data, f, indent=4)
-        display_name = player_data.get("player_info", {}).get("display_name") or "friend"
+        display_name = (
+            player_data.get("player_info", {}).get("display_name") or "friend"
+        )
         print(f"\nPlayer {display_name} saved to {PLAYER_FILE}")
-    except IOError as e:
-        print_error(GameError(
-            kind=ErrorKind.PERSISTENCE_FAILURE,
-            effect=Effect.PARTIAL,
-            recovery=Recovery.RETRYABLE,
-            detail=(
-                f"WHAT: Failed to write {PLAYER_FILE}: {e}.\n"
-                "MEANS: Player progress exists in memory but was not saved to disk.\n"
-                "DO: Check file permissions and free disk space, then try again."
-            ),
-            context={"path": PLAYER_FILE},
-        ))
+    except OSError as e:
+        print_error(
+            GameError(
+                kind=ErrorKind.PERSISTENCE_FAILURE,
+                effect=Effect.PARTIAL,
+                recovery=Recovery.RETRYABLE,
+                detail=(
+                    f"WHAT: Failed to write {PLAYER_FILE}: {e}.\n"
+                    "MEANS: Player progress exists in memory but was not saved to disk.\n"
+                    "DO: Check file permissions and free disk space, then try again."
+                ),
+                context={"path": PLAYER_FILE},
+            )
+        )
 
 
 def _save_players(players):
     try:
         with open(PLAYERS_FILE, "w", encoding="utf-8") as f:
             json.dump(players, f, indent=4)
-    except IOError as e:
-        print_error(GameError(
-            kind=ErrorKind.PERSISTENCE_FAILURE,
-            effect=Effect.PARTIAL,
-            recovery=Recovery.RETRYABLE,
-            detail=(
-                f"WHAT: Failed to write {PLAYERS_FILE}: {e}.\n"
-                "MEANS: Player progress exists in memory but was not saved to disk.\n"
-                "DO: Check file permissions and free disk space, then try again."
-            ),
-            context={"path": PLAYERS_FILE},
-        ))
+    except OSError as e:
+        print_error(
+            GameError(
+                kind=ErrorKind.PERSISTENCE_FAILURE,
+                effect=Effect.PARTIAL,
+                recovery=Recovery.RETRYABLE,
+                detail=(
+                    f"WHAT: Failed to write {PLAYERS_FILE}: {e}.\n"
+                    "MEANS: Player progress exists in memory but was not saved to disk.\n"
+                    "DO: Check file permissions and free disk space, then try again."
+                ),
+                context={"path": PLAYERS_FILE},
+            )
+        )
 
 
 def load_player():
@@ -69,13 +78,17 @@ def load_player():
         try:
             data = load_json(PLAYER_FILE, schema_path=PLAYER_SCHEMA)
             if not _validate_player(data):
-                print_block("Those pages seem to belong to a different story. Let's begin a new one.")
+                print_block(
+                    "Those pages seem to belong to a different story. Let's begin a new one."
+                )
                 return {}
             if _ensure_player_id(data):
                 save_player(data)
             return data
         except (ValueError, FileNotFoundError):
-            print_block("Your earlier pages are resting somewhere else. A fresh page is ready.")
+            print_block(
+                "Your earlier pages are resting somewhere else. A fresh page is ready."
+            )
             return {}
     return {}
 
@@ -85,7 +98,9 @@ def _load_players():
         try:
             data = load_json(PLAYERS_FILE)
             if not isinstance(data, list):
-                print_block("Those pages seem to belong to a different story. Let's begin a new one.")
+                print_block(
+                    "Those pages seem to belong to a different story. Let's begin a new one."
+                )
                 return []
             valid_players = []
             for entry in data:
@@ -93,7 +108,9 @@ def _load_players():
                     valid_players.append(entry)
             return valid_players
         except (ValueError, FileNotFoundError):
-            print_block("Your earlier pages are resting somewhere else. A fresh page is ready.")
+            print_block(
+                "Your earlier pages are resting somewhere else. A fresh page is ready."
+            )
             return []
     return []
 
@@ -126,10 +143,12 @@ def _select_pronouns():
                 "object": obj,
                 "possessive": possessive,
             }
-        print_error(invalid_choice(
-            choice,
-            ["she/her", "he/him", "they/them", "ze/hir", "you/your", "exit"],
-        ))
+        print_error(
+            invalid_choice(
+                choice,
+                ["she/her", "he/him", "they/them", "ze/hir", "you/your", "exit"],
+            )
+        )
 
 
 def _ensure_player_id(player: dict) -> bool:
@@ -145,7 +164,9 @@ def _validate_player(player: dict) -> bool:
         validator.validate(instance=player)
     except (ValidationError, SchemaError) as exc:
         if is_verbose():
-            print(f"Player data failed schema validation: {exc.message}", file=sys.stderr)
+            print(
+                f"Player data failed schema validation: {exc.message}", file=sys.stderr
+            )
         return False
     return True
 
@@ -219,7 +240,7 @@ def _create_player():
         "player_info": {
             "display_name": name or None,
             "pronouns": pronouns["key"],
-        }
+        },
     }
     if not _validate_player(player):
         return None

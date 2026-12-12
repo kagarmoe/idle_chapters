@@ -43,6 +43,7 @@ M7 (CLI) can use either path:
 **Direct import** (no HTTP):
 ```python
 from idle_chapters.services.session_service import SessionService
+
 service = SessionService(repo, state_store, journal_store, event_store)
 session_id, result = service.create_session()
 result = service.perform_action(session_id, "look_around")
@@ -126,9 +127,10 @@ Update/add:
 
 ```python
 class StepResponse:
-    view: ViewModel            # scene prompt + eligible choices
+    view: ViewModel  # scene prompt + eligible choices
     journal_page: dict | None  # rendered journal page
     choices: list[ViewAction]  # next available choices
+
 
 class SessionCreateResponse:
     session_id: str

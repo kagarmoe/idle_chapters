@@ -1,4 +1,4 @@
-type: '@kagarmoe/repo-verify'
+type: "@kagarmoe/repo-verify"
 typeVersion: 2026.12.11.1
 id: 42bdb50c-684d-4a68-b7a1-9fca2c7d7007
 name: verify
@@ -16,7 +16,16 @@ globalArguments:
         - -c
         - "from idle_chapters.content.repo import ContentRepo; from idle_chapters.content.validators import validate_cross_file_integrity; validate_cross_file_integrity(ContentRepo()); print('assets valid')"
     test:
-      argv: ["uv", "run", "--with-requirements", "requirements.txt", "python", "-m", "pytest", "-q"]
+      argv: [
+        "uv",
+        "run",
+        "--with-requirements",
+        "requirements.txt",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+      ]
       env:
         MONGO_URL: "memory://"
     web-check:
@@ -30,6 +39,19 @@ globalArguments:
       cwd: "apps/web"
       env:
         CI: "1"
+    ruff-check:
+      argv: ["ruff", "check", "."]
+    ruff-format:
+      argv: ["ruff", "format", "--check", "."]
+    swamp-fmt:
+      argv: [
+        "deno",
+        "fmt",
+        "--check",
+        "models",
+        "workflows",
+        "feature-map.json",
+      ]
   runtime:
     baseUrl: "https://idle-chapters.vercel.app"
     routes: ["/"]

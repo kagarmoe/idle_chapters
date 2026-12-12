@@ -1,16 +1,19 @@
-from pydantic import BaseModel, ValidationError
-import typer
 import json
 from pathlib import Path
 
+import typer
+from pydantic import BaseModel, ValidationError
+
 # Define the Typer app
 app = typer.Typer()
+
 
 # Define a Pydantic schema
 class PlayerSchema(BaseModel):
     name: str
     level: int
     inventory: list[str]
+
 
 # Command to validate a JSON file against the schema
 @app.command()
@@ -39,6 +42,7 @@ def validate_json(file_path: str):
     except json.JSONDecodeError:
         typer.echo("Invalid JSON file.")
         raise typer.Exit(code=1)
+
 
 if __name__ == "__main__":
     app()

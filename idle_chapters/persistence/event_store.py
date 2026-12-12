@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from idle_chapters.persistence.mongo import get_db
@@ -22,7 +22,7 @@ class EventStore:
         """Append an event to the event log for a session."""
         doc = dict(event)
         doc["session_id"] = session_id
-        doc["created_at"] = datetime.now(timezone.utc).isoformat()
+        doc["created_at"] = datetime.now(UTC).isoformat()
         self._collection.insert_one(doc)
 
     def list_events(self, session_id: str) -> list[dict]:

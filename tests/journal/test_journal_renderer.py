@@ -15,7 +15,6 @@ from idle_chapters.domain.ingredient_picker import (
 )
 from idle_chapters.domain.journal_renderer import render_journal_page
 
-
 _here = Path(__file__).resolve()
 REPO_ROOT = next(p for p in _here.parents if (p / "CLAUDE.md").exists())
 
@@ -122,7 +121,17 @@ def test_render_journal_page_returns_required_fields():
         seed=42,
     )
 
-    required_fields = ["page_id", "date", "place_id", "entry_type", "mood", "need", "ingredients", "prompt", "body"]
+    required_fields = [
+        "page_id",
+        "date",
+        "place_id",
+        "entry_type",
+        "mood",
+        "need",
+        "ingredients",
+        "prompt",
+        "body",
+    ]
     for field in required_fields:
         assert field in page, f"Missing required field: {field}"
 
@@ -161,12 +170,20 @@ def test_render_journal_page_determinism():
     action = {"action_id": "a1", "result": "Steam rises gently."}
 
     page_a = render_journal_page(
-        place_id="cottage_home", entry_type="tea", action=action,
-        state=state, repo=repo, seed=42,
+        place_id="cottage_home",
+        entry_type="tea",
+        action=action,
+        state=state,
+        repo=repo,
+        seed=42,
     )
     page_b = render_journal_page(
-        place_id="cottage_home", entry_type="tea", action=action,
-        state=state, repo=repo, seed=42,
+        place_id="cottage_home",
+        entry_type="tea",
+        action=action,
+        state=state,
+        repo=repo,
+        seed=42,
     )
 
     assert page_a["page_id"] == page_b["page_id"]
@@ -176,12 +193,19 @@ def test_render_journal_page_determinism():
 
 def test_result_variants_are_picked_by_seed():
     repo = _make_repo()
-    action = {"action_id": "a1", "result_variants": ["First light.", "Second light.", "Third light."]}
+    action = {
+        "action_id": "a1",
+        "result_variants": ["First light.", "Second light.", "Third light."],
+    }
 
     bodies = [
         render_journal_page(
-            place_id="cottage_home", entry_type="tea", action=action,
-            state=_make_state(), repo=repo, seed=seed,
+            place_id="cottage_home",
+            entry_type="tea",
+            action=action,
+            state=_make_state(),
+            repo=repo,
+            seed=seed,
         )["body"]
         for seed in (0, 1, 2)
     ]
@@ -196,8 +220,12 @@ def test_render_journal_page_mood_from_place():
     action = {"action_id": "a1", "result": "test"}
 
     page = render_journal_page(
-        place_id="cottage_home", entry_type="tea", action=action,
-        state=state, repo=repo, seed=1,
+        place_id="cottage_home",
+        entry_type="tea",
+        action=action,
+        state=state,
+        repo=repo,
+        seed=1,
     )
 
     assert page["mood"] == "Safe"
@@ -209,8 +237,12 @@ def test_render_journal_page_need_from_place_profile():
     action = {"action_id": "a1", "result": "test"}
 
     page = render_journal_page(
-        place_id="cottage_home", entry_type="tea", action=action,
-        state=state, repo=repo, seed=1,
+        place_id="cottage_home",
+        entry_type="tea",
+        action=action,
+        state=state,
+        repo=repo,
+        seed=1,
     )
 
     assert page["need"] == "Permission to rest and recover"
@@ -222,8 +254,12 @@ def test_render_journal_page_body_nonempty():
     action = {"action_id": "a1", "result": "Steam rises."}
 
     page = render_journal_page(
-        place_id="cottage_home", entry_type="tea", action=action,
-        state=state, repo=repo, seed=1,
+        place_id="cottage_home",
+        entry_type="tea",
+        action=action,
+        state=state,
+        repo=repo,
+        seed=1,
     )
 
     assert page["body"]
@@ -236,8 +272,11 @@ def test_render_journal_page_with_ingredients():
     action = {"action_id": "a1", "result": "test"}
 
     page = render_journal_page(
-        place_id="cottage_home", entry_type="tea", action=action,
-        state=state, repo=repo,
+        place_id="cottage_home",
+        entry_type="tea",
+        action=action,
+        state=state,
+        repo=repo,
         ingredient_picks=["chamomile_flowers", "lavender"],
         seed=1,
     )
@@ -253,8 +292,12 @@ def test_render_journal_page_fallback_template():
     action = {"action_id": "a1", "result": "test"}
 
     page = render_journal_page(
-        place_id="cottage_home", entry_type="dream_fragment", action=action,
-        state=state, repo=repo, seed=1,
+        place_id="cottage_home",
+        entry_type="dream_fragment",
+        action=action,
+        state=state,
+        repo=repo,
+        seed=1,
     )
 
     assert page["entry_type"] == "dream_fragment"

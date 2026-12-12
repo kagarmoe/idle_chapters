@@ -5,7 +5,6 @@ import os
 from pymongo import ASCENDING, MongoClient
 from pymongo.database import Database
 
-
 _CLIENT: MongoClient | None = None
 
 
@@ -23,6 +22,8 @@ def get_db() -> Database:
         else:
             client = MongoClient(mongo_url)
         # Every step counts and lists a session's pages; idempotent, so cold starts are safe.
-        client[db_name].journal_pages.create_index([("session_id", ASCENDING), ("created_at", ASCENDING)])
+        client[db_name].journal_pages.create_index(
+            [("session_id", ASCENDING), ("created_at", ASCENDING)]
+        )
         _CLIENT = client
     return _CLIENT[db_name]

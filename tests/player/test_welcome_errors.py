@@ -26,7 +26,7 @@ def test_invalid_pronoun_choice_uses_tone_template(monkeypatch, capsys):
 
 def test_save_player_io_error_uses_persistence_template(monkeypatch, capsys):
     def boom(*args, **kwargs):
-        raise IOError("disk full")
+        raise OSError("disk full")
 
     # Patch the module attribute (shadows the builtin inside welcome.py only)
     # so the patched open cannot leak into GameError's lazy template load.
@@ -39,7 +39,7 @@ def test_save_player_io_error_uses_persistence_template(monkeypatch, capsys):
 
 def test_save_players_io_error_uses_persistence_template(monkeypatch, capsys):
     def boom(*args, **kwargs):
-        raise IOError("disk full")
+        raise OSError("disk full")
 
     monkeypatch.setattr(welcome, "open", boom, raising=False)
     welcome._save_players([{"player_info": {"display_name": "Fern"}}])
@@ -56,7 +56,10 @@ def test_load_players_non_list_uses_reworded_notice(monkeypatch, tmp_path, capsy
     assert result == []
     out, _ = capsys.readouterr()
     normalized = " ".join(out.split())  # wrap_text inserts line breaks/indent
-    assert "Those pages seem to belong to a different story. Let's begin a new one." in normalized
+    assert (
+        "Those pages seem to belong to a different story. Let's begin a new one."
+        in normalized
+    )
     assert "Existing player data is invalid" not in out
     assert "Error loading player file" not in out
 
@@ -69,7 +72,10 @@ def test_load_player_invalid_json_uses_reworded_notice(monkeypatch, tmp_path, ca
     assert result == {}
     out, _ = capsys.readouterr()
     normalized = " ".join(out.split())  # wrap_text inserts line breaks/indent
-    assert "Your earlier pages are resting somewhere else. A fresh page is ready." in normalized
+    assert (
+        "Your earlier pages are resting somewhere else. A fresh page is ready."
+        in normalized
+    )
     assert "Existing player data is invalid" not in out
     assert "Error loading player file" not in out
 

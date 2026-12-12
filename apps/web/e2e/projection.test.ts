@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
 test('the web client asks the API for the player projection', async ({ page }) => {
-	// Only the request matters here; the stub body is not a real session, so the page may show its error screen.
 	await page.route('**/v1/sessions', (route) => route.fulfill({ status: 200, json: {} }));
 	await page.goto('/play/idle-chapters');
 	const newGame = page.getByRole('button', { name: /New Game/ });
@@ -16,7 +15,6 @@ test('the web client asks the API for the player projection', async ({ page }) =
 });
 
 test('the web client calls the API on its own origin', async ({ page }) => {
-	// The build sets VITE_API_URL to an unreachable host (playwright.config.ts); the client must ignore it.
 	await page.route('**/v1/sessions', (route) => route.fulfill({ status: 200, json: {} }));
 	await page.goto('/play/idle-chapters');
 	const newGame = page.getByRole('button', { name: /New Game/ });

@@ -1,10 +1,11 @@
 import argparse
 
-from idle_chapters.ui.errors import set_verbose
-from idle_chapters.ui.text import print_block
 from idle_chapters.scenes.cottage import run_cottage
 from idle_chapters.scenes.inventory import load_inventory, save_inventory
-from idle_chapters.scenes.welcome import player_menu, save_player, welcome
+from idle_chapters.scenes.welcome import player_menu, welcome
+from idle_chapters.ui.errors import set_verbose
+from idle_chapters.ui.text import print_block
+
 
 def add_collectible(player, item_id) -> bool:
     player_id = player.get("player_id")
@@ -51,7 +52,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
 
 
 # TODO:

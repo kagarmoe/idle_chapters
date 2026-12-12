@@ -24,9 +24,7 @@ class ActionNotEligible(Exception):
         self.action_id = action_id
         self.session_id = session_id
         self.unmet_conditions = unmet_conditions or []
-        super().__init__(
-            f"Action {action_id} not eligible for session {session_id}"
-        )
+        super().__init__(f"Action {action_id} not eligible for session {session_id}")
 
 
 class IntentNoMatch(Exception):
@@ -45,9 +43,7 @@ class InsufficientInventory(Exception):
         self.item_id = item_id
         self.required = required
         self.available = available
-        super().__init__(
-            f"Insufficient {item_id}: need {required}, have {available}"
-        )
+        super().__init__(f"Insufficient {item_id}: need {required}, have {available}")
 
 
 class InvalidLocation(Exception):

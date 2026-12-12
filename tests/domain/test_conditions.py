@@ -18,7 +18,9 @@ def _make_state(**overrides) -> PlayerState:
 
 def _make_repo(**overrides) -> SimpleNamespace:
     defaults = dict(
-        places_by_id={"cottage_home": {"place_id": "cottage_home", "zone_id": "cottage"}},
+        places_by_id={
+            "cottage_home": {"place_id": "cottage_home", "zone_id": "cottage"}
+        },
     )
     defaults.update(overrides)
     return SimpleNamespace(**defaults)
@@ -122,9 +124,16 @@ def test_day_bounds_count_whole_days_not_ticks() -> None:
     from idle_chapters.domain.daytime import TICKS_PER_DAY
 
     day_two = _make_state(time_tick=2 * TICKS_PER_DAY)
-    assert evaluate_conditions(day_two, {"day_min": 2, "day_max": 2}, _make_repo()) is True
+    assert (
+        evaluate_conditions(day_two, {"day_min": 2, "day_max": 2}, _make_repo()) is True
+    )
     assert evaluate_conditions(day_two, {"day_min": 3}, _make_repo()) is False
-    assert evaluate_conditions(_make_state(time_tick=TICKS_PER_DAY - 1), {"day_min": 1}, _make_repo()) is False
+    assert (
+        evaluate_conditions(
+            _make_state(time_tick=TICKS_PER_DAY - 1), {"day_min": 1}, _make_repo()
+        )
+        is False
+    )
 
 
 def test_time_of_day_follows_the_ticks() -> None:
@@ -136,5 +145,3 @@ def test_time_of_day_follows_the_ticks() -> None:
     at_evening = _make_state(time_tick=4 * TICKS_PER_PHASE)
     assert time_of_day(at_evening.time_tick) == "evening"
     assert evaluate_conditions(at_evening, evening, _make_repo()) is True
-
-

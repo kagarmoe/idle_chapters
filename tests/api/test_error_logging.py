@@ -41,16 +41,39 @@ def test_an_unhandled_error_is_a_500_problem_and_logged_with_its_stack(capsys) -
 
 def test_browser_errors_are_logged_and_bad_reports_are_refused(capsys) -> None:
     client = TestClient(create_app())
-    report = {"level": "warning", "kind": "ApiError", "message": "Something went quiet (503)",
-              "path": "/play/idle-chapters", "stack": "at handleError"}
+    report = {
+        "level": "warning",
+        "kind": "ApiError",
+        "message": "Something went quiet (503)",
+        "path": "/play/idle-chapters",
+        "stack": "at handleError",
+    }
 
     assert client.post("/v1/client-errors", json=report).status_code == 204
     [event] = _events(capsys.readouterr().err)
     assert event["source"] == "browser" and event["message"] == report["message"]
     assert event["user_agent"].startswith("testclient")
 
-    assert client.post("/v1/client-errors", json={**report, "message": "x" * 501}).status_code == 422
-    assert client.post("/v1/client-errors", json={**report, "level": "fatal"}).status_code == 422
-    assert client.post("/v1/client-errors", json={**report, "stack": "y" * 4001}).status_code == 422
-    assert client.post("/v1/client-errors", json={**report, "player_text": "hi"}).status_code == 422
+    assert (
+        client.post(
+            "/v1/client-errors", json={**report, "message": "x" * 501}
+        ).status_code
+        == 422
+    )
+    assert (
+        client.post("/v1/client-errors", json={**report, "level": "fatal"}).status_code
+        == 422
+    )
+    assert (
+        client.post(
+            "/v1/client-errors", json={**report, "stack": "y" * 4001}
+        ).status_code
+        == 422
+    )
+    assert (
+        client.post(
+            "/v1/client-errors", json={**report, "player_text": "hi"}
+        ).status_code
+        == 422
+    )
     assert _events(capsys.readouterr().err) == []

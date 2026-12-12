@@ -380,13 +380,20 @@ class SessionService:
         if result.journal_page:
             self._journal_store.append_page(session_id, result.journal_page)
 
-        self._event_store.append_event(session_id, {
-            "event_type": "step",
-            "data": {
-                "scene_id": result.debug.get("selected_scene_id") if result.debug else None,
-                "choice_id": result.debug.get("choice_id") if result.debug else None,
+        self._event_store.append_event(
+            session_id,
+            {
+                "event_type": "step",
+                "data": {
+                    "scene_id": result.debug.get("selected_scene_id")
+                    if result.debug
+                    else None,
+                    "choice_id": result.debug.get("choice_id")
+                    if result.debug
+                    else None,
+                },
             },
-        })
+        )
 
     @staticmethod
     def _match_intent(text: str, choices: list[dict]) -> str | None:

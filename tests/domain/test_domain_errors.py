@@ -1,12 +1,10 @@
-import pytest
-
 from idle_chapters.domain.errors import (
-    SessionNotFound,
     ActionNotEligible,
-    IntentNoMatch,
     InsufficientInventory,
+    IntentNoMatch,
     InvalidLocation,
     SceneNotAvailable,
+    SessionNotFound,
 )
 
 

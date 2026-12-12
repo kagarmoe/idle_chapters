@@ -47,10 +47,30 @@ def test_every_template_has_required_keys(templates):
 # These words violate design-docs/game_design/tone_contract.md
 
 DISALLOWED_WORDS = [
-    "fear", "threat", "danger", "urgent", "must", "fail",
-    "lose", "lost", "lack", "scarcity", "shortage", "blame",
-    "fault", "risk", "deadline", "rush", "destroyed", "broken",
-    "terrible", "horrible", "wrong", "error", "crash", "panic",
+    "fear",
+    "threat",
+    "danger",
+    "urgent",
+    "must",
+    "fail",
+    "lose",
+    "lost",
+    "lack",
+    "scarcity",
+    "shortage",
+    "blame",
+    "fault",
+    "risk",
+    "deadline",
+    "rush",
+    "destroyed",
+    "broken",
+    "terrible",
+    "horrible",
+    "wrong",
+    "error",
+    "crash",
+    "panic",
 ]
 
 
@@ -62,4 +82,4 @@ def test_player_templates_comply_with_tone_contract(templates):
             for word in DISALLOWED_WORDS:
                 if word in text:
                     violations.append(f"{kind}.{field} contains '{word}'")
-    assert violations == [], f"Tone contract violations:\n" + "\n".join(violations)
+    assert violations == [], "Tone contract violations:\n" + "\n".join(violations)

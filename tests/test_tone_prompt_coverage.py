@@ -54,6 +54,4 @@ def test_all_prompts_require_tone_system():
         if prompt_file.name == "tone_system_prompt.md":
             continue
         content = prompt_file.read_text()
-        assert header in content, (
-            f"{prompt_file.name} does not reference {header}"
-        )
+        assert header in content, f"{prompt_file.name} does not reference {header}"
