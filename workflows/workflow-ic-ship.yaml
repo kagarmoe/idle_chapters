@@ -61,10 +61,17 @@ jobs:
         task:
           type: behavior
           behavior: ic-alerts
-          methodName: send
+          methodName: notify
           inputs:
-            content: "✅ idle-chapters shipped ${{ inputs.commit }}: checks passed, production runtime OK."
+            kind: idle-chapters.shipped
+            effect: applied
+            recovery: terminal
+            workflow: ic-ship
             username: idle-chapters ship
+            what: ${{ "idle-chapters " + inputs.commit.substring(0, 7) + " is live." }}
+            means: Every check passed and the production crawl found no broken targets.
+            details: ${{ "https://github.com/kagarmoe/idle_chapters/commit/" + inputs.commit }}
+            runId: ${{ run.id }}
         dependsOn: []
         weight: 0
         allowFailure: true
@@ -82,10 +89,20 @@ jobs:
         task:
           type: behavior
           behavior: ic-alerts
-          methodName: send
+          methodName: notify
           inputs:
-            content: "❌ idle-chapters ship of ${{ inputs.commit }} did not complete. Details: swamp report get @swamp/workflow-summary --workflow ic-ship"
+            kind: idle-chapters.ship-failed
+            effect: unknown
+            recovery: correctable
+            workflow: ic-ship
             username: idle-chapters ship
+            what: ${{ "The idle-chapters ship of " + inputs.commit.substring(0, 7) + " did not complete." }}
+            means: The checks failed or production has broken targets, so this commit is not verified live.
+            do: Read the run's summary, fix the cause, then run ic-ship again for this commit.
+            command: swamp report get @swamp/workflow-summary --workflow ic-ship --json
+            details: ${{ "https://github.com/kagarmoe/idle_chapters/commit/" + inputs.commit }}
+            cwd: ~/repos/idle_chapters
+            runId: ${{ run.id }}
         dependsOn: []
         weight: 0
         allowFailure: true

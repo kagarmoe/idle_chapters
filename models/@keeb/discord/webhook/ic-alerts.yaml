@@ -5,5 +5,5 @@ name: ic-alerts
 version: 1
 tags: {}
 globalArguments:
-  webhookUrl: ${{ vault.get("default", "discord_webhook_url") }}
+  webhookUrl: ${{ vault.get("oikos-serve", "idle_chapters_discord_hook_url/url") }}
 methods: {}
