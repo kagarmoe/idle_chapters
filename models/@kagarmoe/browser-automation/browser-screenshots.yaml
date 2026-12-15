@@ -1,0 +1,15 @@
+type: '@kagarmoe/browser-automation'
+typeVersion: 2026.12.14.1
+id: bf22c535-03d4-478e-9bb7-0bf1656f2eff
+name: browser-screenshots
+version: 1
+tags: {}
+globalArguments:
+  repoDir: apps/web
+  packageManager: auto
+  screenshotsScript: screenshots
+  screenshotsConfig: playwright.screenshots.config.ts
+  outputDir: ../../pr-screenshots
+  filterEnv: SHOTS
+  timeoutSec: 900
+methods: {}

@@ -1,0 +1,37 @@
+id: d45bda1f-9a1f-4b9f-91f2-08a56ba04820
+name: ic-screenshots
+description: >-
+  Capture idle-chapters web screenshots for UI changes into pr-screenshots/.
+tags:
+  purpose: screenshots
+inputs:
+  properties:
+    shots:
+      type: string
+      default: ""
+      description: >-
+        Optional comma-separated surface names to capture (passed as SHOTS).
+        Empty captures every configured surface.
+jobs:
+  - name: capture
+    steps:
+      - name: capture
+        task:
+          type: model_method
+          modelIdOrName: browser-screenshots
+          methodName: capture
+          inputs:
+            filter: ${{ inputs.shots }}
+      - name: captured
+        dependsOn:
+          - step: capture
+            condition:
+              type: succeeded
+        task:
+          type: assert
+          expr: >-
+            data.latest("browser-screenshots", "capture").attributes.ok == true
+            && size(data.latest("browser-screenshots", "capture").attributes.images) > 0
+          message: >-
+            screenshot capture failed or produced no images in ${{ data.latest("browser-screenshots", "capture").attributes.outputDir }}
+version: 1
