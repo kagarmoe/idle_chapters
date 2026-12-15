@@ -246,3 +246,6 @@ models/@swamp/stagecraft/studio/
 .claude/scheduled_tasks.lock
 .claude/scheduled_tasks.json
 # END swamp managed section
+
+# PR screenshots (hosted on GitHub releases, never committed)
+/pr-screenshots/
