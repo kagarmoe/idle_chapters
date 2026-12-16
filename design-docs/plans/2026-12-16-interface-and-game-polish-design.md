@@ -9,7 +9,7 @@ nothing assigned to Kimberly before 08:00 PST). The work that needs her is liste
 |---|---|---|---|
 | A. better-interfaces audit | `apps/web/src`: shell, home and section pages, game screens | `better-interface` with all seven domain skills; local preview plus Playwright and stubbed API; contrast computed from `app.css` | Done 2026-12-15 |
 | B. Game and site pass | The game through the API, the site as a home for more things, ASCII art | Read `design-docs/`; ~40 turns played on a local API (`MONGO_URL=memory://`, player projection) | Done 2026-12-15 |
-| C. modern-web-practices | `apps/web` | Run by Kimi | **Pending.** Its findings merge into the table below by the rules in **Reconciling C** |
+| C. Modern web practices | SvelteKit client, web-facing API, deploy config, CI | Kit, manual review at `16e67db` (`OVERNIGHT-REVIEW-modern-web-practices.md`) | Done 2026-12-16. Approved as sound by Claude, tonight's approver; reconciled below |
 
 ## What the game already does well (keep)
 
@@ -50,6 +50,22 @@ A finding that both A and B reached is one row. IDs are stable; work packages in
 | R22 | — | B | The site needs room for undated Markdown notes and a registry of tiny apps (`/play/<slug>`); its four section pages are placeholders | `routes/*/+page.svelte` |
 | R23 | — | B | ASCII art and animation, such as tea and kettle steam, should come through one accessible component with art kept in data | Review B §3 |
 
+### Folded in from review C
+
+The K numbers are review C's finding numbers.
+
+| ID | Sev | Source | Finding | Lands in |
+|---|---|---|---|---|
+| R7+ | HIGH | A+C (K3, K13) | R7's root cause also locks every choice when the prompt is null or empty, and Typewriter doesn't reset when its text changes | WP3 (Capture #3 v3) |
+| R24 | HIGH | C (K2) | Choices and free text can send overlapping requests; older responses and stale errors can replace a newer view | WP15 |
+| R25 | MED | C (K4) | The journal is re-downloaded in full after every turn, untracked and not scoped to the session | WP15 |
+| R26 | MED | C (K6, K9) | No request timeout, so loading can hang forever. `hasSave` isn't set after a save is created, and storage errors escape handling | WP15 (browser side) |
+| R27 | MED | C (K5) | No CSP or security headers are set by the app | WP16 (report-only CSP) |
+| R28 | MED | C (K8, K12) | Private responses and negotiated errors have no `Cache-Control` or `Vary`; Problem Details use the wrong media type; creation returns 200 | WP16 |
+| R29 | MED | C (K6) | Success payloads aren't validated at the client boundary | WP16 |
+| R30 | MED | C (K10, K11) | Web CI misses `vercel.json`, API-contract and public-route regressions; routes lack descriptions, canonical URLs and prerendering | WP16 |
+| R31 | HIGH | C (K1, K7, K9) | Tag Manager runs on the play route, in the same origin as bearer-like session IDs; telemetry isn't redacted or rate-limited; sessions never expire | WP17 (**needs Kimberly**: analytics was added on purpose in #161) |
+
 ## Decisions taken tonight
 
 | # | Decision | Why |
@@ -62,16 +78,14 @@ A finding that both A and B reached is one row. IDs are stable; work packages in
 | D6 | No schema changes tonight (R17, the R23 art data, and R15 if it needs a `kind` on actions) | Project rule: schema changes need Kimberly's approval |
 | D7 | Pull requests come from `kagarmoe/*` branches only, and nothing merges or deploys without Kimberly | Tonight's constraints; stagecraft's release gate is hers |
 
-## Reconciling C (modern-web-practices)
-
-When Kimi's review lands:
-
-1. Map each finding to an existing R-ID when it shares a root cause; otherwise give it a new R-ID.
-2. Order by severity, then by reach. A conflict between A and C is settled by the rule with evidence behind it: a rendered or computed check beats a source reading.
-3. Fold each new finding into the work package that already touches its file. Add a work package only when no existing one does.
+| D8 | **Review C is sound and adopted.** Claude checked its key claims against code already read (K2, K3, K9, K13 confirmed). Where A and C overlap (K3/K13 with R7; K11's `h1` with R12), they merge into one finding and one acceptance criterion | Tonight's approval chain |
+| D9 | **WP3 stays bounded.** Request concurrency and journal loading go to a new WP15, not into WP3 | Keeps each work item reviewable |
+| D10 | **The analytics trust boundary (R31) is Kimberly's call.** WP16 ships only a report-only CSP, so it changes nothing that the Tag Manager depends on | GA was added deliberately (#161); removing it or isolating the game is a product decision |
 
 ## Needs Kimberly
 
+- WP16: the production origin for `PUBLIC_SITE_URL` (canonical URLs, sitemap), before release.
+- R31 / WP17: keep Tag Manager on the play route, move the game to an analytics-free origin, or drop analytics there. Also session expiry, and whether New Game revokes the old session.
 - R13, R14, R16, R18 prose and design; R17 and R23 schema approval; R15 if it needs an API field.
 - Whether Writing and Thinking merge into one "Notes" section (R22).
 - The CLAUDE.md change that records her standing instruction (offered for 08:00).
