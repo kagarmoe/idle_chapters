@@ -3,6 +3,7 @@
     "version": "2026.11.25.1",
     "pulledAt": "2026-12-12T03:19:08.462Z",
     "files": [
+      ".swamp/pulled-extensions/@swamp/vercel/projects/dependency-audit.json",
       ".swamp/pulled-extensions/@swamp/vercel/projects/files/LICENSE.txt",
       ".swamp/pulled-extensions/@swamp/vercel/projects/files/README.md",
       ".swamp/pulled-extensions/@swamp/vercel/projects/manifest.yaml",
@@ -12,7 +13,7 @@
       ".swamp/pulled-extensions/@swamp/vercel/projects/models/projects.ts"
     ],
     "checksum": "a2aaa36407ec61195db3f658163ecaa2e3684893b26c90f2025a816bb632b97e",
-    "filesChecksum": "e4ca303c86f0207b2ae09ada21a9a33826f3c05264743f582e1cdf1e65889d41",
+    "filesChecksum": "a15950ff270f7f5d1274f92d03f65043b13bb37d40190be2188c51d741111cd1",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
   },
@@ -20,6 +21,7 @@
     "version": "2026.11.18.1",
     "pulledAt": "2026-12-12T03:19:08.739Z",
     "files": [
+      ".swamp/pulled-extensions/@swamp/vercel/deployments/dependency-audit.json",
       ".swamp/pulled-extensions/@swamp/vercel/deployments/files/LICENSE.txt",
       ".swamp/pulled-extensions/@swamp/vercel/deployments/files/README.md",
       ".swamp/pulled-extensions/@swamp/vercel/deployments/manifest.yaml",
@@ -27,7 +29,7 @@
       ".swamp/pulled-extensions/@swamp/vercel/deployments/models/deployments.ts"
     ],
     "checksum": "dcf0b476bf9748305a6ea2f5e40ed061ca9412cd3a71a93cc3b18de117901a41",
-    "filesChecksum": "87c1ce105a89e625eaeef2ddea86b5bee054d432fe0495dda4b0979c8fa317e2",
+    "filesChecksum": "359c41480a7c0fea46b330e85976968fc84079598074c3a8139ccd548c511e72",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
   },
@@ -52,6 +54,7 @@
       ".swamp/pulled-extensions/@swamp/stagecraft/apps/studio/dist/index.html",
       ".swamp/pulled-extensions/@swamp/stagecraft/apps/studio/dist/studio.css",
       ".swamp/pulled-extensions/@swamp/stagecraft/apps/studio/package.json",
+      ".swamp/pulled-extensions/@swamp/stagecraft/dependency-audit.json",
       ".swamp/pulled-extensions/@swamp/stagecraft/files/LICENSE.txt",
       ".swamp/pulled-extensions/@swamp/stagecraft/files/README.md",
       ".swamp/pulled-extensions/@swamp/stagecraft/files/REFERENCE.md",
@@ -166,7 +169,7 @@
       ".swamp/pulled-extensions/@swamp/stagecraft/workflows/start_from_ticket.yaml"
     ],
     "checksum": "357599617235ba45556f1b8088c159e776f789abdb0ba80b88a7e9dadc19d4cc",
-    "filesChecksum": "cb008a5ae6710f103548ded0180a3f19037ee2bb8ab366f89d106c0c6c9592b6",
+    "filesChecksum": "aa21fd79e0f60b0be78477250458d98a36ed0161bac5011607bff5e9205d50b5",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
   },
@@ -174,6 +177,7 @@
     "version": "2026.10.23.1",
     "pulledAt": "2026-11-06T21:03:58.820Z",
     "files": [
+      ".swamp/pulled-extensions/@swamp/vercel/environment/dependency-audit.json",
       ".swamp/pulled-extensions/@swamp/vercel/environment/files/LICENSE.txt",
       ".swamp/pulled-extensions/@swamp/vercel/environment/files/README.md",
       ".swamp/pulled-extensions/@swamp/vercel/environment/manifest.yaml",
@@ -182,7 +186,7 @@
       ".swamp/pulled-extensions/@swamp/vercel/environment/models/env.ts"
     ],
     "checksum": "0ad8178abe5ecd5e9d70bd2d22507d2564e6fbc241edbacd8ee5ad9b3ca60d2b",
-    "filesChecksum": "f20df864b6724a66ccec80501037eb76aa4b271c4a686b7b985648cf4426f52f",
+    "filesChecksum": "b8a728e135a12dfb5d9a860cf848b8d0668ff8fdbe2393535f682bc5cc32e86e",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
   },
@@ -205,6 +209,7 @@
     "version": "2026.11.23.2",
     "pulledAt": "2026-12-12T03:19:10.267Z",
     "files": [
+      ".swamp/pulled-extensions/@maphew/housekeeping/dependency-audit.json",
       ".swamp/pulled-extensions/@maphew/housekeeping/files/LICENSE",
       ".swamp/pulled-extensions/@maphew/housekeeping/files/README.md",
       ".swamp/pulled-extensions/@maphew/housekeeping/manifest.yaml",
@@ -212,7 +217,7 @@
       ".swamp/pulled-extensions/@maphew/housekeeping/workflows/workflow-housekeeping.yaml"
     ],
     "checksum": "b1aeab711fec754f33ab0aa6a83c234d4867433e223ea99935c4cb1ef4a0b2eb",
-    "filesChecksum": "e9f42d60050153e8da94fce37bd6ed986eb7d32f22666a1223fb96fc72a73c51",
+    "filesChecksum": "a5fba00390b38d604d43146efe871a24de9115d7f03ab35fca2b30a59795b4d5",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
   },
@@ -234,13 +239,14 @@
     "version": "2026.11.12.1",
     "pulledAt": "2026-12-12T04:47:53.465Z",
     "files": [
+      ".swamp/pulled-extensions/@dataverket/docker-compose/dependency-audit.json",
       ".swamp/pulled-extensions/@dataverket/docker-compose/files/LICENSE.md",
       ".swamp/pulled-extensions/@dataverket/docker-compose/files/README.md",
       ".swamp/pulled-extensions/@dataverket/docker-compose/manifest.yaml",
       ".swamp/pulled-extensions/@dataverket/docker-compose/models/compose.ts"
     ],
     "checksum": "4acd067fc2bff2959998b7cc147d1483c90e87ce05522a63f74588ee405324be",
-    "filesChecksum": "5dcf01ded74caf707225bb3b0af4a69a4148bae91fda73014686a0c6d74bcd4a",
+    "filesChecksum": "9fbbba29f7b88bf73d42968ebeef9b95f24e0f552eca3d7f963b704c71f913fc",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
   },
@@ -260,6 +266,7 @@
     "version": "2026.11.26.1",
     "pulledAt": "2026-12-13T22:58:28.233Z",
     "files": [
+      ".swamp/pulled-extensions/@swamp/1password/dependency-audit.json",
       ".swamp/pulled-extensions/@swamp/1password/files/LICENSE.txt",
       ".swamp/pulled-extensions/@swamp/1password/files/README.md",
       ".swamp/pulled-extensions/@swamp/1password/manifest.yaml",
@@ -267,7 +274,7 @@
       ".swamp/pulled-extensions/@swamp/1password/vaults/onepassword.ts"
     ],
     "checksum": "b48593879c48f9b0ccc58d0da9c090da674bb26b90139d40fc8f84e1e5558926",
-    "filesChecksum": "61c43318e8c88f0e592014b676eee7a54f77b897ea6f75e4f82172fbf56e8d33",
+    "filesChecksum": "13a823c2857f7920f9a5a91f8c5bc21c3ce7f489c8322442f6cdbdd62a1b4012",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
   }
