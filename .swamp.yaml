@@ -1,11 +1,11 @@
-swampVersion: 20261228.034846.0
+swampVersion: 20261228.205233.0
 initializedAt: "2026-10-16T05:12:38.229Z"
 repoId: d0db394e-7ffe-4f71-af0b-db3049d0e5d2
 tools:
   - claude
 defaultVault: default
 gitignoreManaged: true
-upgradedAt: "2026-12-28T11:12:42.746Z"
+upgradedAt: "2026-12-28T22:04:25.416Z"
 trustedCollectives:
   - swamp
   - keeb
