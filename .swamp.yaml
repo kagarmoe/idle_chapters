@@ -1,4 +1,4 @@
-swampVersion: 20261229.022328.0
+swampVersion: 20261230.033656.0
 initializedAt: "2026-10-16T05:12:38.229Z"
 repoId: d0db394e-7ffe-4f71-af0b-db3049d0e5d2
 tools:
@@ -10,7 +10,7 @@ tools:
   - qwen-local
 defaultVault: default
 gitignoreManaged: true
-upgradedAt: "2026-12-29T11:12:53.088Z"
+upgradedAt: "2026-12-30T11:12:49.662Z"
 extensionInstallPolicy: trusted
 trustedCollectives:
   - swamp
