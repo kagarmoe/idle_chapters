@@ -1,0 +1,17 @@
+type: '@puddleworks/capture/requests'
+typeVersion: 2026.12.14.1
+id: f7a7c717-caf1-407d-8d91-7e550c19ccbb
+name: ic-capture
+version: 1
+tags: {}
+globalArguments:
+  appUrl: 'http://127.0.0.1:3002'
+  defaultAs: claude@agents.local
+  searchRegistry: false
+  newSpecKind: app
+  search: search
+  standInAgent: ''
+  standInTurnMinutes: 25
+  builderAgentAs: ''
+  requesterAgentAs: ''
+methods: {}

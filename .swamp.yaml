@@ -17,9 +17,6 @@ trustedCollectives:
   - keeb
   - maphew
   - twonines
-  - dataverket
-  - smith
-  - puddleworks
 datastore:
   type: filesystem
   path: $HOME/swamp-data/idle_chapters
