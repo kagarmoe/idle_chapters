@@ -249,3 +249,6 @@ models/@swamp/stagecraft/studio/
 
 # PR screenshots (hosted on GitHub releases, never committed)
 /pr-screenshots/
+
+# Skill copies swamp makes for other agents; `swamp extension install` puts them back
+/.agents/skills/
