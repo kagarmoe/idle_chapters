@@ -11,3 +11,7 @@ trustedCollectives:
   - keeb
   - maphew
   - twonines
+datastore:
+  type: filesystem
+  path: $HOME/swamp-data/idle_chapters
+  format: 3
