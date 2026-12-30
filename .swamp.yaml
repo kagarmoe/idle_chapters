@@ -6,11 +6,15 @@ tools:
 defaultVault: default
 gitignoreManaged: true
 upgradedAt: "2026-12-29T11:12:53.088Z"
+extensionInstallPolicy: trusted
 trustedCollectives:
   - swamp
   - keeb
   - maphew
   - twonines
+  - dataverket
+  - smith
+  - puddleworks
 datastore:
   type: filesystem
   path: $HOME/swamp-data/idle_chapters
