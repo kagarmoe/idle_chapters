@@ -37,6 +37,7 @@
     "version": "2026.12.11.1",
     "pulledAt": "2026-12-12T03:19:09.798Z",
     "files": [
+      ".agents/skills/stagecraft",
       ".claude/skills/stagecraft",
       ".swamp/pulled-extensions/@swamp/stagecraft/apps/studio/app.yaml",
       ".swamp/pulled-extensions/@swamp/stagecraft/apps/studio/bun.lock",
@@ -166,7 +167,8 @@
       ".swamp/pulled-extensions/@swamp/stagecraft/workflows/repin.yaml",
       ".swamp/pulled-extensions/@swamp/stagecraft/workflows/run_on_enter.yaml",
       ".swamp/pulled-extensions/@swamp/stagecraft/workflows/snapshot.yaml",
-      ".swamp/pulled-extensions/@swamp/stagecraft/workflows/start_from_ticket.yaml"
+      ".swamp/pulled-extensions/@swamp/stagecraft/workflows/start_from_ticket.yaml",
+      ".swamp/pulled-extensions/skills/stagecraft"
     ],
     "checksum": "357599617235ba45556f1b8088c159e776f789abdb0ba80b88a7e9dadc19d4cc",
     "filesChecksum": "aa21fd79e0f60b0be78477250458d98a36ed0161bac5011607bff5e9205d50b5",
@@ -194,11 +196,13 @@
     "version": "2026.07.18.1",
     "pulledAt": "2026-10-22T04:07:38.248Z",
     "files": [
+      ".agents/skills/discord",
       ".claude/skills/discord",
       ".swamp/pulled-extensions/@keeb/discord/files/LICENSE.txt",
       ".swamp/pulled-extensions/@keeb/discord/files/README.md",
       ".swamp/pulled-extensions/@keeb/discord/manifest.yaml",
-      ".swamp/pulled-extensions/@keeb/discord/models/webhook.ts"
+      ".swamp/pulled-extensions/@keeb/discord/models/webhook.ts",
+      ".swamp/pulled-extensions/skills/discord"
     ],
     "checksum": "920df4ffdb2d9e8b1b9c149c4b4b5f483bafdd6f76dba9d36b695f3d25285fac",
     "filesChecksum": "9fe2f8f8895bcf4c943b2e4695eb9f23eade868412f3381e00abd8209dbe08d1",
